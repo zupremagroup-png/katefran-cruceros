@@ -71,6 +71,7 @@ function subir(msg) {
         const [pid, a] = f.replace('.json', '').split('-').map(Number);
         const t = Date.now(); const r = await cotizar(pid, a);
         if (r.error === 'SESION_CERRADA') { estado('CERRADA'); fs.unlinkSync(path.join('cola', f)); subir('Trabajador: sesión cerrada'); await b.close(); process.exit(2); }
+        r.fecha = r.fecha || new Date().toISOString();   // también en errores: la web sabe que ya se validó
         fs.writeFileSync(path.join('vivo', `${pid}-${a}.json`), JSON.stringify(r));
         fs.unlinkSync(path.join('cola', f)); hechos++;
         log('cotizado', f, r.error || ((r.categorias || []).length + ' categorías'), Math.round((Date.now() - t) / 1000) + ' s');
