@@ -1,0 +1,6 @@
+{
+  "name": "katefran-cruceros",
+  "private": true,
+  "description": "Cruceros KateFran: catálogo diario y cabinas en vivo desde Travel Advantage",
+  "dependencies": { "playwright": "1.49.1" }
+}

@@ -1,0 +1,77 @@
+name: Cruceros — catálogo diario y cabinas en vivo
+# Único dueño de la sesión de Travel Advantage (TA cambia la sesión en cada uso: nunca usarla en dos lugares a la vez).
+# Turnos de ~6 h: al empezar revisa la sesión y, una vez al día, lee el catálogo completo; luego atiende «precio exacto» en vivo.
+# Secretos (los pone Francisco): TA_LLAVE (cifra la sesión) y TA_SESSION (solo la primera vez o si la sesión se cerró).
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: ta-sesion
+  cancel-in-progress: false
+jobs:
+  turno:
+    runs-on: ubuntu-latest
+    timeout-minutes: 359
+    steps:
+      - run: echo "FIN=$(( $(date +%s) + 350*60 ))" >> $GITHUB_ENV
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Recuperar sesión
+        env:
+          TA_SESION: ${{ secrets.TA_SESSION }}
+          TA_LLAVE: ${{ secrets.TA_LLAVE }}
+        run: |
+          if [ -z "$TA_LLAVE" ]; then echo "Falta el secreto TA_LLAVE"; exit 1; fi
+          if [ -f datos/sesion.enc ] && openssl enc -d -aes-256-cbc -pbkdf2 -in datos/sesion.enc -out /tmp/ta.json -pass env:TA_LLAVE 2>/dev/null; then echo "sesión cifrada recuperada";
+          elif [ -n "$TA_SESION" ]; then printf '%s' "$TA_SESION" > /tmp/ta.json; echo "sesión tomada del secreto TA_SESSION";
+          else echo "No hay sesión: falta TA_SESSION"; exit 1; fi
+          git config user.name "cruceros-katefran"
+          git config user.email "actions@users.noreply.github.com"
+      - name: ¿Toca catálogo? (una vez al día)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download catalogo -p catalogo.meta.json -D /tmp --clobber 2>/dev/null || true
+          edad=$(node -e "try{const m=require('/tmp/catalogo.meta.json');console.log(Math.round((Date.now()-Date.parse(m.fecha))/36e5))}catch{console.log(999)}")
+          echo "catálogo de hace $edad h"; [ "$edad" -ge 20 ] && echo "catalogo=1" >> $GITHUB_ENV || true
+      - name: Catálogo completo
+        if: env.catalogo == '1'
+        timeout-minutes: 60
+        continue-on-error: true
+        run: node catalogo.js /tmp/ta.json datos 2>&1 | tee -a datos/registro.log
+      - name: Publicar catálogo (descarga pública, sin historial pesado)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TA_LLAVE: ${{ secrets.TA_LLAVE }}
+        run: |
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/ta.json -out datos/sesion.enc -pass env:TA_LLAVE
+          if [ "$catalogo" = "1" ] && [ -n "$(find datos/catalogo.json.gz -mmin -70 2>/dev/null)" ]; then
+            gh release view catalogo >/dev/null 2>&1 || gh release create catalogo --title "Catálogo de cruceros" --notes "Se reemplaza cada día"
+            gh release upload catalogo datos/catalogo.json.gz datos/catalogo.meta.json datos/maestros.json --clobber
+          fi
+          touch datos/registro.log; tail -n 400 datos/registro.log > /tmp/r && mv /tmp/r datos/registro.log
+          git add datos/sesion.enc datos/registro.log
+          git commit -q -m "Turno: sesión y registro $(date -u +%F_%H%M)" || true
+          for i in 1 2 3; do git pull --rebase -q -X ours && git push -q && break; sleep 5; done
+      - name: Cabinas en vivo (hasta el próximo turno)
+        env:
+          TA_LLAVE: ${{ secrets.TA_LLAVE }}
+        run: node trabajador.js /tmp/ta.json
+      - name: Guardar sesión al terminar
+        if: always()
+        env:
+          TA_LLAVE: ${{ secrets.TA_LLAVE }}
+        run: |
+          [ -f /tmp/ta.json ] || exit 0
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/ta.json -out datos/sesion.enc -pass env:TA_LLAVE
+          rm -f /tmp/ta.json
+          git add datos/sesion.enc
+          git commit -q -m "Turno: sesión guardada $(date -u +%F_%H%M)" || exit 0
+          for i in 1 2 3; do git pull --rebase -q -X ours && git push -q && break; sleep 5; done

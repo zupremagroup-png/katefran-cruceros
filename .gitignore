@@ -1,0 +1,5 @@
+node_modules/
+datos/catalogo.json.gz
+datos/catalogo.meta.json
+datos/maestros.json
+*.log.tmp
