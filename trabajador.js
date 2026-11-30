@@ -8,6 +8,7 @@ const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), { execSync } = require('child_process');
 const SES = process.argv[2], FIN = (+process.env.FIN || (Date.now() / 1e3 + 3600)) * 1e3, LLAVE = process.env.TA_LLAVE || '';
 const LIB = fs.readFileSync(path.join(__dirname, 'lib', 'ta_cabinas.js'), 'utf8');
+const COMP = fs.readFileSync(path.join(__dirname, 'lib', 'ta_complementos.js'), 'utf8');
 const sh = c => { try { return execSync(c, { stdio: ['ignore', 'pipe', 'pipe'] }).toString(); } catch (e) { return 'ERROR ' + (e.stderr || e.message).toString().slice(0, 200); } };
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 const dormir = ms => new Promise(r => setTimeout(r, ms));
@@ -58,6 +59,36 @@ function subir(msg) {
     return { pid, adultos: a, error: 'SESION' };
   }
 
+  // complementos y total final: categoría cod, tarifa ti → camarote Garantía → página de verificación (sin pasajeros, sin reservar)
+  async function complementos(pid, a, cod, ti) {
+    const t0 = Date.now(), pg = await ctx.newPage(); pg.on('dialog', d => d.dismiss().catch(() => {}));
+    const fin = x => Object.assign({ pid, adultos: a, cod, ti, ms: Date.now() - t0, fecha: new Date().toISOString() }, x);
+    try {
+      await pg.goto('https://cruise.traveladvantage.com' + (await c.evaluate(([p, n]) => taCabinas.urlDetalle(p, n), [pid, a])), { waitUntil: 'domcontentloaded', timeout: 90000 });
+      await pg.waitForURL(/category\.aspx/i, { timeout: 90000 }); await pg.waitForLoadState('load', { timeout: 90000 }).catch(() => {});
+      if (/customer\/login/i.test(pg.url())) return fin({ error: 'SESION' });
+      await pg.evaluate(COMP);
+      const e = await pg.evaluate(([k, i]) => taComp.elegir(k, i), [cod, ti]).catch(x => ({ error: 'ELEGIR ' + x.message.slice(0, 60) }));
+      if (e.error) return fin(e);
+      await pg.waitForURL(/cabin\.aspx|checkout\.aspx/i, { timeout: 90000 });
+      let cab = '';
+      if (/cabin\.aspx/i.test(pg.url())) {
+        await pg.waitForLoadState('load', { timeout: 90000 }).catch(() => {}); await pg.evaluate(COMP);
+        const r = await pg.evaluate(() => taComp.cabina()); if (r.error) return fin(r); cab = r.cabina;
+        await pg.waitForURL(/checkout\.aspx/i, { timeout: 120000 });
+      }
+      let r = null;
+      for (let k = 0; k < 45; k++) {
+        await dormir(2000);
+        r = await pg.evaluate(c2 => { if (!window.taComp) eval(c2); return taComp.leer(); }, COMP).catch(() => null);
+        if (r && r.gran && r.secciones.length && !r.cargando) break;
+      }
+      if (!r || !r.gran) return fin({ error: 'SIN_TOTAL' });
+      return fin({ tarifa: e.nombre, totTA: e.totTA, cabina: cab, gran: r.gran, precio: r.precio, secciones: r.secciones });
+    } catch (x) { return fin({ error: 'COMPLEMENTOS ' + x.message.slice(0, 80) }); }
+    finally { await pg.close().catch(() => {}); }
+  }
+
   if (!(await abrir())) { log('sesión: CERRADA'); estado('CERRADA'); subir('Trabajador: sesión cerrada'); await b.close(); process.exit(2); }
   log('sesión: ACTIVA · trabajando hasta', new Date(FIN).toISOString());
   await guardar(); estado('ACTIVA'); subir('Trabajador: inicio');
@@ -65,16 +96,16 @@ function subir(msg) {
 
   while (Date.now() < FIN - 4 * 60e3) {
     sh('git pull --rebase -q -X ours');
-    const ped = fs.readdirSync('cola').filter(f => /^\d{4,9}-[1-8]\.json$/.test(f));
+    const ped = fs.readdirSync('cola').filter(f => /^\d{4,9}-[1-8](-x[A-Za-z0-9]{1,8}-\d{1,2})?\.json$/.test(f));
     if (ped.length) {
       for (const f of ped.slice(0, 6)) {
-        const [pid, a] = f.replace('.json', '').split('-').map(Number);
-        const t = Date.now(); const r = await cotizar(pid, a);
+        const pz = f.replace('.json', '').split('-'), pid = +pz[0], a = +pz[1];
+        const t = Date.now(); const r = pz[2] ? await complementos(pid, a, pz[2].slice(1), +pz[3]) : await cotizar(pid, a);
         if (r.error === 'SESION_CERRADA') { estado('CERRADA'); fs.unlinkSync(path.join('cola', f)); subir('Trabajador: sesión cerrada'); await b.close(); process.exit(2); }
         r.fecha = r.fecha || new Date().toISOString();   // también en errores: la web sabe que ya se validó
-        fs.writeFileSync(path.join('vivo', `${pid}-${a}.json`), JSON.stringify(r));
+        fs.writeFileSync(path.join('vivo', f), JSON.stringify(r));
         fs.unlinkSync(path.join('cola', f)); hechos++;
-        log('cotizado', f, r.error || ((r.categorias || []).length + ' categorías'), Math.round((Date.now() - t) / 1000) + ' s');
+        log('cotizado', f, r.error || (r.secciones ? r.secciones.length + ' secciones de complementos' : (r.categorias || []).length + ' categorías'), Math.round((Date.now() - t) / 1000) + ' s');
       }
       estado('ACTIVA'); ultLatido = Date.now();
       subir('Cabinas en vivo: ' + ped.slice(0, 6).join(' ').replace(/\.json/g, ''));
