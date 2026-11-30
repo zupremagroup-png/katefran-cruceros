@@ -57,7 +57,11 @@ function subir(msg) {
     const vista = await p.evaluate(() => ({ pestanas: [...document.querySelectorAll('li.nav-item')].filter(x => x.offsetParent).map(x => x.innerText.trim()).filter(t => t && t.length < 25).slice(0, 15),
       botones: [...document.querySelectorAll('button')].filter(x => x.offsetParent).map(x => x.innerText.trim()).filter(t => t && t.length < 30 && !/\d{3,}/.test(t)).slice(0, 25),
       ventanas: [...document.querySelectorAll('.modal.show,[role=dialog]')].filter(x => x.offsetParent).length })).catch(() => ({}));
-    const [nueva] = await Promise.all([ctx.waitForEvent('page', { timeout: 30000 }).catch(() => null), clic(p, 'button', '^ *Buscar( Cruceros)? *$')]);
+    const [nueva] = await (async () => { const [nv] = await Promise.all([ctx.waitForEvent('page', { timeout: 30000 }).catch(() => null), p.evaluate(() => {
+      // formulario oculto que lleva a cruise.traveladvantage.com con la sesión (antes lo enviaba el botón «Buscar Cruceros»)
+      const f = document.querySelector('form[action*="customer-sso/login"]'); if (f) { const b = f.querySelector('button,[type=submit]'); if (b) b.click(); else f.submit(); return 'sso'; }
+      const b = [...document.querySelectorAll('button')].find(x => /^ *Buscar Cruceros *$/i.test(x.innerText) && x.offsetParent); if (b) { b.click(); return 'boton'; } return null; }).catch(() => null)]);
+      if (!nv) await p.waitForURL(/cruise\.traveladvantage\.com/i, { timeout: 60000 }).catch(() => {}); return [nv]; })();
     c = nueva || p; await c.waitForLoadState('networkidle', { timeout: 90000 }).catch(() => {});
     const diagP = { fecha: new Date().toISOString(), url: c.url().replace(/\?.*$/, ''), titulo: (await c.title().catch(() => '')).slice(0, 80), nueva: !!nueva, liOk, btnOk, vista,
       paginas: ctx.pages().map(x => x.url().replace(/\?.*$/, '')),
