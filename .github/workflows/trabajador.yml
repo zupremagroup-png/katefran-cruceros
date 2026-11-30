@@ -4,10 +4,14 @@ name: Cruceros — catálogo diario y cabinas en vivo
 # Secretos (los pone Francisco): TA_LLAVE (cifra la sesión) y TA_SESSION (solo la primera vez o si la sesión se cerró).
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "23 */6 * * *"   # respaldo (GitHub a veces no dispara los horarios en punto)
   workflow_dispatch: {}
+  push:                      # al publicar cambios del trabajador arranca un turno con el código nuevo
+    branches: [main]
+    paths: [".github/workflows/trabajador.yml", "trabajador.js", "lib/**"]
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: ta-sesion
   cancel-in-progress: false
@@ -16,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 359
     steps:
-      - run: echo "FIN=$(( $(date +%s) + 350*60 ))" >> $GITHUB_ENV
+      - run: echo "FIN=$(( $(date +%s) + 350*60 ))" >> $GITHUB_ENV; echo "INICIO=$(date +%s)" >> $GITHUB_ENV
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
@@ -75,3 +79,11 @@ jobs:
           git add datos/sesion.enc
           git commit -q -m "Turno: sesión guardada $(date -u +%F_%H%M)" || exit 0
           for i in 1 2 3; do git pull --rebase -q -X ours && git push -q && break; sleep 5; done
+      - name: Encadenar el próximo turno (solo si este duró más de 30 min, para no entrar en bucle si la sesión falla)
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          d=$(( ($(date +%s) - INICIO) / 60 )); echo "turno de $d min"
+          if [ "$d" -ge 30 ]; then gh workflow run trabajador.yml --ref main -R "$GITHUB_REPOSITORY" && echo "próximo turno pedido"; else echo "turno corto: no se encadena (revisar sesión)"; fi
