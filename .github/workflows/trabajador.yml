@@ -46,7 +46,7 @@ jobs:
           if [ "$PROBAR" = "true" ] || { [ "$primera" = 1 ] && [ -n "$TG_CHAT" ]; }; then
             tg "✅ Listo: las alertas de KateFran Cruceros (sesión de Travel Advantage) llegarán a este chat."
             git config user.name "cruceros-katefran"; git config user.email "actions@users.noreply.github.com"
-            git add datos/tg.enc 2>/dev/null && git commit -qm "Telegram: chat guardado (cifrado)" && { git pull --rebase -q -X ours; git push -q; } || true
+            git add datos/tg.enc 2>/dev/null && git commit -qm "Telegram: chat guardado (cifrado)" && { git pull --rebase --autostash -q -X ours; git push -q; } || true
           fi
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
@@ -70,6 +70,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release download catalogo -p catalogo.meta.json -D /tmp --clobber 2>/dev/null || true
+          gh release download catalogo -p catalogo.meta.json -D datos --clobber 2>/dev/null || true   # catalogo.js mide la edad con esta fecha
           gh release download catalogo -p catalogo.json.gz -D datos --clobber 2>/dev/null || true   # el trabajador lo usa para abrir la ventana de cada barco
           mkdir -p datos; gh release download catalogo -p itinerarios.json.gz -D datos --clobber 2>/dev/null || true
           edad=$(node -e "try{const m=require('/tmp/catalogo.meta.json');console.log(Math.round((Date.now()-Date.parse(m.fecha))/36e5))}catch{console.log(999)}")
@@ -88,15 +89,17 @@ jobs:
           TA_LLAVE: ${{ secrets.TA_LLAVE }}
         run: |
           openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/ta.json -out datos/sesion.enc -pass env:TA_LLAVE
-          if [ "$catalogo" = "1" ] && [ -n "$(find datos/catalogo.json.gz -mmin -70 2>/dev/null)" ]; then
+          # solo si catalogo.js generó un catálogo NUEVO (meta distinto del descargado); nada de esto puede impedir guardar la sesión
+          if [ "$catalogo" = "1" ] && [ -f datos/catalogo.meta.json ] && ! cmp -s datos/catalogo.meta.json /tmp/catalogo.meta.json; then
             gh release view catalogo >/dev/null 2>&1 || gh release create catalogo --title "Catálogo de cruceros" --notes "Se reemplaza cada día"
-            gh release upload catalogo datos/catalogo.json.gz datos/catalogo.meta.json datos/maestros.json --clobber
+            gh release upload catalogo datos/catalogo.json.gz datos/catalogo.meta.json --clobber || echo 'no se pudo subir el catálogo'
+            [ -f datos/maestros.json ] && gh release upload catalogo datos/maestros.json --clobber || true
             [ -f datos/itinerarios.json.gz ] && gh release upload catalogo datos/itinerarios.json.gz --clobber || true
           fi
           touch datos/registro.log; tail -n 400 datos/registro.log > /tmp/r && mv /tmp/r datos/registro.log
           git add datos/sesion.enc datos/registro.log
           git commit -q -m "Turno: sesión y registro $(date -u +%F_%H%M)" || true
-          for i in 1 2 3; do git pull --rebase -q -X ours && git push -q && break; sleep 5; done
+          for i in 1 2 3; do git pull --rebase --autostash -q -X ours && git push -q && break; sleep 5; done
       - name: Cabinas en vivo (hasta el próximo turno)
         env:
           TA_LLAVE: ${{ secrets.TA_LLAVE }}
@@ -111,7 +114,7 @@ jobs:
           rm -f /tmp/ta.json
           git add datos/sesion.enc
           git commit -q -m "Turno: sesión guardada $(date -u +%F_%H%M)" || exit 0
-          for i in 1 2 3; do git pull --rebase -q -X ours && git push -q && break; sleep 5; done
+          for i in 1 2 3; do git pull --rebase --autostash -q -X ours && git push -q && break; sleep 5; done
       - name: Encadenar el próximo turno (solo si este duró más de 30 min, para no entrar en bucle si la sesión falla)
         if: always()
         continue-on-error: true

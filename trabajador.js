@@ -24,7 +24,7 @@ function cifrar(txt) {   // formato OpenSSL «Salted__» + pbkdf2-sha256 10000 i
 function subir(msg) {
   sh('git add -A cola vivo barcos datos/estado.json datos/sesion.enc');
   if (!/nothing to commit/.test(sh(`git commit -q -m "${msg}"`))) {
-    for (let i = 0; i < 4; i++) { const r = sh('git pull --rebase -q -X ours && git push -q'); if (!/^ERROR/.test(r)) return true; sh('git rebase --abort'); }
+    for (let i = 0; i < 4; i++) { const r = sh('git pull --rebase --autostash -q -X ours && git push -q'); if (!/^ERROR/.test(r)) return true; sh('git rebase --abort'); }
     log('no se pudo subir', msg);
   }
   return false;
@@ -257,7 +257,7 @@ function subir(msg) {
   let ultGuardado = Date.now(), ultLatido = Date.now(), hechos = 0, barcosHechos = 0;
 
   while (Date.now() < FIN - 4 * 60e3) {
-    sh('git pull --rebase -q -X ours');
+    sh('git pull --rebase --autostash -q -X ours');
     if (huella() !== HUELLA) { log('código nuevo publicado: cierro el turno para que arranque el siguiente'); break; }
     if (fs.existsSync('cola/barcodiag.json')) {
       const r = await barcoDiag(); fs.writeFileSync('vivo/barcodiag.json', JSON.stringify(r, null, 1)); fs.unlinkSync('cola/barcodiag.json');

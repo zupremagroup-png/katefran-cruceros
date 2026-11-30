@@ -35,7 +35,9 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
 
   const catF = dir && path.join(dir, 'catalogo.json.gz'), metaF = dir && path.join(dir, 'catalogo.meta.json');
   let meta = {}; try { meta = JSON.parse(fs.readFileSync(metaF, 'utf8')); } catch {}
-  const viejo = !catF || !fs.existsSync(catF) || (Date.now() - fs.statSync(catF).mtimeMs) > 20 * 3600e3 || !(meta.n >= (meta.total || 1) * 0.97);
+  // edad por la FECHA del catálogo (meta), no por la fecha del archivo (se descarga al empezar cada turno)
+  const edadH = meta.fecha ? (Date.now() - Date.parse(meta.fecha)) / 3600e3 : 999;
+  const viejo = !catF || !fs.existsSync(catF) || edadH > 11 || !(meta.n >= (meta.total || 1) * 0.97);
   const maeF = dir && path.join(dir, 'maestros.json');
   const sinNombres = !maeF || !fs.existsSync(maeF) || fs.statSync(maeF).size < 5000;
   if (dir && req && (viejo || sinNombres)) {
