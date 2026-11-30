@@ -2,3 +2,10 @@
 pestaña true | itinerarios: 15200
 maestros: nombres guardados
 catálogo: 15185 de 15200 itinerarios | 34521 salidas
+2026-11-30T05:40:47.279Z sesión: ACTIVA https://www.traveladvantage.com/home
+pestaña true | itinerarios: 15171
+maestros: nombres guardados
+catálogo: 15119 de 15171 itinerarios | 34422 salidas
+itinerarios: en caché 0 | nuevos por pedir 10007
+muestra itinerario 721932 {"isSucceed":true,"data":{"id":721932,"nodes":[{"port":{"code":"CAI","type":"CruisePort","internalCode":"CAI"},"description":"Cairo","longDescription":"Hotel check-in"},{"port":{"code":"CAI","type":"CruisePort","internalCode":"CAI"},"dayOffSet":1,"description":"Cairo","longDescription":"Grand Egyptian Museum (GEM) visit including King Tut’s treasures<li>Cairo-Local lunch</li><li>Cairo-Alabaster Mo
+itinerarios: nuevos 10007 | fallos 0 | total en caché 10007 | puertos con texto 0
