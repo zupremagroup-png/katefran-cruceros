@@ -27,7 +27,10 @@ jobs:
     timeout-minutes: 359
     steps:
       - run: echo "FIN=$(( $(date +%s) + 350*60 ))" >> $GITHUB_ENV; echo "INICIO=$(date +%s)" >> $GITHUB_ENV
+      # ⛔ siempre la punta de main (no el commit que disparó el turno): ahí está la ÚLTIMA sesión guardada por el turno anterior.
+      #    Con el commit del evento se usaba una sesión vieja y TA la invalidaba (30-nov 14:46 UTC).
       - uses: actions/checkout@v4
+        with: { ref: main }
       - name: Prueba de Telegram (solo si se pidió al ejecutar el flujo)
         if: ${{ github.event.inputs.probar_telegram == 'true' }}
         continue-on-error: true
@@ -46,7 +49,9 @@ jobs:
           TA_LLAVE: ${{ secrets.TA_LLAVE }}
         run: |
           if [ -z "$TA_LLAVE" ]; then echo "Falta el secreto TA_LLAVE"; exit 1; fi
-          if [ -f datos/sesion.enc ] && openssl enc -d -aes-256-cbc -pbkdf2 -in datos/sesion.enc -out /tmp/ta.json -pass env:TA_LLAVE 2>/dev/null; then echo "sesión cifrada recuperada";
+          # si la última vuelta quedó CERRADA y hay una sesión nueva en el secreto, se usa esa (la cifrada ya no sirve)
+          if grep -q '"CERRADA"' datos/estado.json 2>/dev/null && [ -n "$TA_SESION" ]; then printf '%s' "$TA_SESION" > /tmp/ta.json; echo "sesión cerrada antes: se toma la del secreto TA_SESSION";
+          elif [ -f datos/sesion.enc ] && openssl enc -d -aes-256-cbc -pbkdf2 -in datos/sesion.enc -out /tmp/ta.json -pass env:TA_LLAVE 2>/dev/null; then echo "sesión cifrada recuperada";
           elif [ -n "$TA_SESION" ]; then printf '%s' "$TA_SESION" > /tmp/ta.json; echo "sesión tomada del secreto TA_SESSION";
           else echo "No hay sesión: falta TA_SESSION"; exit 1; fi
           git config user.name "cruceros-katefran"
