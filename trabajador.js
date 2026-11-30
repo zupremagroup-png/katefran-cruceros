@@ -59,7 +59,11 @@ function subir(msg) {
       ventanas: [...document.querySelectorAll('.modal.show,[role=dialog]')].filter(x => x.offsetParent).length })).catch(() => ({}));
     const [nueva] = await Promise.all([ctx.waitForEvent('page', { timeout: 30000 }).catch(() => null), clic(p, 'button', '^ *Buscar( Cruceros)? *$')]);
     c = nueva || p; await c.waitForLoadState('networkidle', { timeout: 90000 }).catch(() => {});
-    const diagP = { fecha: new Date().toISOString(), url: c.url().replace(/\?.*$/, ''), titulo: (await c.title().catch(() => '')).slice(0, 80), nueva: !!nueva, liOk, btnOk, vista };
+    const diagP = { fecha: new Date().toISOString(), url: c.url().replace(/\?.*$/, ''), titulo: (await c.title().catch(() => '')).slice(0, 80), nueva: !!nueva, liOk, btnOk, vista,
+      paginas: ctx.pages().map(x => x.url().replace(/\?.*$/, '')),
+      enlaces: await p.evaluate(() => [...document.querySelectorAll('a[href*="cruise"],form[action*="cruise"],[onclick*="cruise"],[data-url*="cruise"]')].slice(0, 8).map(e => (e.tagName + ' ' + (e.getAttribute('href') || e.getAttribute('action') || e.getAttribute('data-url') || (e.getAttribute('onclick') || '').slice(0, 80))).replace(/[?#].*$/, ''))).catch(() => []),
+      boton: await p.evaluate(() => { const x = [...document.querySelectorAll('button')].find(b => /^ *Buscar( Cruceros)? *$/i.test(b.innerText) && b.offsetParent); if (!x) return null; const fm = x.closest('form');
+        return { tipo: x.type, id: x.id, clase: (x.className || '').slice(0, 80), onclick: (x.getAttribute('onclick') || '').slice(0, 80), form: fm ? ((fm.getAttribute('action') || '').replace(/[?#].*$/, '') + ' ' + (fm.id || '')) : '', campos: fm ? [...fm.querySelectorAll('input,select')].filter(i => i.offsetParent).map(i => i.type + ':' + (i.name || i.id || '').slice(-30) + (i.required ? '*' : '')).slice(0, 12) : [] }; }).catch(() => null) };
     log('pestaña de cruceros:', diagP.url, '|', diagP.titulo); try { fs.mkdirSync('vivo', { recursive: true }); fs.writeFileSync('vivo/_pestana.json', JSON.stringify(diagP)); } catch {}
     await c.evaluate(LIB);
     return true;
