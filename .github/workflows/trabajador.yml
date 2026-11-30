@@ -5,7 +5,12 @@ name: Cruceros — catálogo diario y cabinas en vivo
 on:
   schedule:
     - cron: "23 */6 * * *"   # respaldo (GitHub a veces no dispara los horarios en punto)
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      probar_telegram:
+        description: "Enviar un mensaje de prueba a Telegram al iniciar"
+        type: boolean
+        default: false
   push:                      # al publicar cambios del trabajador arranca un turno con el código nuevo
     branches: [main]
     paths: [".github/workflows/trabajador.yml", "trabajador.js", "lib/**"]
@@ -23,6 +28,14 @@ jobs:
     steps:
       - run: echo "FIN=$(( $(date +%s) + 350*60 ))" >> $GITHUB_ENV; echo "INICIO=$(date +%s)" >> $GITHUB_ENV
       - uses: actions/checkout@v4
+      - name: Prueba de Telegram (solo si se pidió al ejecutar el flujo)
+        if: ${{ github.event.inputs.probar_telegram == 'true' }}
+        continue-on-error: true
+        env:
+          TG_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          curl -s -o /dev/null -w "telegram %{http_code}\n" "https://api.telegram.org/bot$TG_TOKEN/sendMessage" --data-urlencode "chat_id=$TG_CHAT" --data-urlencode "text=✅ Prueba: las alertas de KateFran Cruceros llegan a este chat."
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm install --no-audit --no-fund
@@ -95,7 +108,10 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
+          TG_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
+          tg() { [ -n "$TG_TOKEN" ] && [ -n "$TG_CHAT" ] && curl -s -o /dev/null -w "telegram %{http_code}\n" "https://api.telegram.org/bot$TG_TOKEN/sendMessage" --data-urlencode "chat_id=$TG_CHAT" --data-urlencode "text=$1" || echo "telegram sin configurar"; }
           est=$(node -e "try{console.log(require('./datos/estado.json').sesion)}catch{console.log('')}")
           tit="⚠️ Sesión de Travel Advantage cerrada: los precios en vivo están detenidos"
           abierto=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "Sesión de Travel Advantage cerrada in:title" --json number -q '.[0].number' 2>/dev/null)
@@ -106,7 +122,9 @@ jobs:
                 "Qué hacer: iniciar sesión en Travel Advantage, copiar la sesión nueva y pegarla en el secreto TA_SESSION del repositorio (Settings → Secrets → Actions)." \
                 "Luego ejecutar el flujo «Cruceros — catálogo diario y cabinas en vivo» (Actions → Run workflow). Este aviso se cierra solo cuando la sesión vuelve a estar activa." > /tmp/aviso.md
               gh issue create -R "$GITHUB_REPOSITORY" --title "$tit" --body-file /tmp/aviso.md && echo "alerta creada"
+              tg "⚠️ KateFran Cruceros: la sesión de Travel Advantage se cerró. Los precios en vivo están detenidos. Hay que renovar la sesión (secreto TA_SESSION) y volver a ejecutar el flujo. Detalle: https://github.com/$GITHUB_REPOSITORY/issues"
             fi
           elif [ -n "$abierto" ] && [ "$est" = "ACTIVA" -o "$est" = "PAUSA" ]; then
             gh issue close "$abierto" -R "$GITHUB_REPOSITORY" --comment "La sesión volvió a estar activa ($(date -u +%F' '%H:%M) UTC). Precios en vivo funcionando." && echo "alerta cerrada"
+            tg "✅ KateFran Cruceros: la sesión de Travel Advantage volvió a estar activa. Precios en vivo funcionando."
           fi
