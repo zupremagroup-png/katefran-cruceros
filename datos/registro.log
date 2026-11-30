@@ -18,3 +18,5 @@ muestra itinerario 721932 {"isSucceed":true,"data":{"id":721932,"nodes":[{"port"
 itinerarios: nuevos 10088 | fallos 0 | total en caché 10088 | puertos con texto 0
 2026-11-30T17:51:00.096Z sesión: ACTIVA https://www.traveladvantage.com/home
 pestaña true | itinerarios: null
+2026-11-30T17:55:32.137Z sesión: ACTIVA https://www.traveladvantage.com/home
+pestaña true | itinerarios: null
