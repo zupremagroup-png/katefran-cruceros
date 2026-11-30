@@ -99,6 +99,40 @@ function subir(msg) {
     finally { await pg.close().catch(() => {}); }
   }
 
+  // DIAGNÓSTICO de la ventana «Información del crucero» (contenido público del barco: galería, video, destacados, camarotes).
+  // Solo lee la ventana del barco desde la lista de búsqueda; nunca páginas de reserva ni pasajeros.
+  async function barcoDiag() {
+    const t0 = Date.now(), red = [], out = { fecha: new Date().toISOString() };
+    const oir = r => { const u = r.url(); if (/nitroapi|ship|gallery|deck|video/i.test(u) && red.length < 60) red.push(r.status() + ' ' + u.slice(0, 200)); };
+    c.on('response', oir);
+    try {
+      await c.reload({ waitUntil: 'networkidle', timeout: 90000 }).catch(() => {}); await dormir(4000);
+      const bt = await c.evaluate(() => { const b = [...document.querySelectorAll('[title],[data-original-title],[aria-label],button,a,i,span')].find(x => /ver itinerario/i.test(x.getAttribute('title') || x.getAttribute('data-original-title') || x.getAttribute('aria-label') || '') && x.offsetParent);
+        if (!b) return null; b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2, tag: b.tagName, cls: b.className }; });
+      out.boton = bt; if (!bt) { out.error = 'SIN_BOTON'; return out; }
+      await c.mouse.click(bt.x, bt.y); await dormir(5000);
+      const pest = async rx => c.evaluate(r => { const e = [...document.querySelectorAll('a,button,li,[role=tab]')].find(x => new RegExp(r, 'i').test((x.innerText || '').trim()) && x.offsetParent && (x.innerText || '').length < 40);
+        if (!e) return false; e.click(); return true; }, rx);
+      out.info = await pest('^Información del crucero$'); await dormir(4000);
+      const volcar = () => c.evaluate(() => { const m = [...document.querySelectorAll('.modal.show,.modal.in,[role=dialog]')].filter(x => x.offsetParent || getComputedStyle(x).display !== 'none').pop() || document.body;
+        const T = x => (x.innerText || '').replace(/\s+/g, ' ').trim();
+        return { titulo: T(m.querySelector('h1,h2,h3,.modal-title') || m).slice(0, 80), clases: (m.className || '').toString().slice(0, 80),
+          pestanas: [...m.querySelectorAll('a,button,[role=tab]')].map(T).filter(x => x && x.length < 40).slice(0, 40),
+          titulos: [...m.querySelectorAll('h1,h2,h3,h4,h5,.title,.heading')].map(T).filter(Boolean).slice(0, 40),
+          items: [...m.querySelectorAll('li')].map(T).filter(x => x.length > 15 && x.length < 300).slice(0, 25),
+          imgs: [...m.querySelectorAll('img')].map(i => i.currentSrc || i.src || i.getAttribute('data-src') || '').filter(Boolean).slice(0, 60),
+          videos: [...m.querySelectorAll('video,video source,iframe')].map(v => v.currentSrc || v.src || v.getAttribute('data-src') || '').filter(Boolean).slice(0, 10),
+          texto: T(m).slice(0, 2500) }; });
+      out.informacion = await volcar();
+      for (const [k, rx] of [['galeria', '^Galer[ií]a$'], ['camarotes', '^Camarotes$'], ['datos', '^Datos del barco$'], ['planos', '^Planos de cubierta$']]) {
+        out[k + '_clic'] = await pest(rx); await dormir(3000); const v = await volcar(); out[k] = { imgs: v.imgs, videos: v.videos, titulos: v.titulos, items: v.items, texto: v.texto.slice(0, 1500) };
+      }
+    } catch (e) { out.error = e.message.slice(0, 160); }
+    finally { c.off('response', oir); out.red = red; out.ms = Date.now() - t0;
+      await c.keyboard.press('Escape').catch(() => {}); await c.reload({ waitUntil: 'networkidle', timeout: 90000 }).catch(() => {}); await c.evaluate(LIB).catch(() => {}); }
+    return out;
+  }
+
   if (!(await abrir())) { log('sesión: CERRADA'); estado('CERRADA'); subir('Trabajador: sesión cerrada'); await b.close(); process.exit(2); }
   log('sesión: ACTIVA · trabajando hasta', new Date(FIN).toISOString());
   await guardar(); estado('ACTIVA'); subir('Trabajador: inicio');
@@ -107,6 +141,10 @@ function subir(msg) {
   while (Date.now() < FIN - 4 * 60e3) {
     sh('git pull --rebase -q -X ours');
     if (huella() !== HUELLA) { log('código nuevo publicado: cierro el turno para que arranque el siguiente'); break; }
+    if (fs.existsSync('cola/barcodiag.json')) {
+      const r = await barcoDiag(); fs.writeFileSync('vivo/barcodiag.json', JSON.stringify(r, null, 1)); fs.unlinkSync('cola/barcodiag.json');
+      log('diagnóstico del barco', r.error || 'ok', r.ms + ' ms'); subir('Diagnóstico ventana del barco');
+    }
     const ped = fs.readdirSync('cola').filter(f => /^\d{4,9}-[1-8](-x[A-Za-z0-9]{1,8}-\d{1,2})?\.json$/.test(f));
     if (ped.length) {
       for (const f of ped.slice(0, 6)) {
