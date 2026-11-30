@@ -226,10 +226,16 @@ function subir(msg) {
     const vid = (info.videos || []).find(Boolean) || '';
     return { id: o.id, fecha: o.fecha, hl, desc, vid, gal, sec: Object.keys(sec).map(k => ({ t: k, items: sec[k] })), cam, dat };
   }
+  const SALTAR = new Set(); let sinBoton = 0, pausaBarcos = false;
   async function siguienteBarco() {
-    const ids = [...porBarco().keys()].filter(id => !fs.existsSync(path.join('barcos', id + '.raw.json')) && !fs.existsSync(path.join('barcos', id + '.err')));
+    if (pausaBarcos) return false;
+    const ids = [...porBarco().keys()].filter(id => !SALTAR.has(id) && !fs.existsSync(path.join('barcos', id + '.raw.json')) && !fs.existsSync(path.join('barcos', id + '.err')));
     if (!ids.length) return false;
-    const id = ids[0], o = await leerBarco(id);
+    const id = ids[0]; let o = await leerBarco(id);
+    // SIN_BOTON casi siempre es la pestaña de búsqueda caída (no el barco): se reabre y se reintenta; nunca se marca .err por eso
+    if (o.error === 'SIN_BOTON') { log('barco', id, 'sin botón: reabriendo búsqueda'); if (await abrir()) o = await leerBarco(id); }
+    if (o.error === 'SIN_BOTON') { SALTAR.add(id); if (++sinBoton >= 3) { pausaBarcos = true; log('barcos: en pausa este turno (3 sin botón seguidos)'); } return true; }
+    sinBoton = 0;
     if (o.error || !o.raw || !o.raw.info) { fs.writeFileSync(path.join('barcos', id + '.err'), JSON.stringify({ error: o.error || 'SIN_DATOS', fecha: new Date().toISOString() })); log('barco', id, 'error', o.error); }
     else { fs.writeFileSync(path.join('barcos', id + '.json'), JSON.stringify(compactarBarco(o))); fs.writeFileSync(path.join('barcos', id + '.raw.json'), JSON.stringify(o.raw)); log('barco', id, 'ok', o.ms + ' ms'); }
     return true;
