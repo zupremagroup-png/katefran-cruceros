@@ -64,6 +64,12 @@ function subir(msg) {
       if (!nv) await p.waitForURL(/cruise\.traveladvantage\.com/i, { timeout: 60000 }).catch(() => {}); return [nv]; })();
     c = nueva || p; await c.waitForLoadState('networkidle', { timeout: 90000 }).catch(() => {});
     const diagP = { fecha: new Date().toISOString(), url: c.url().replace(/\?.*$/, ''), titulo: (await c.title().catch(() => '')).slice(0, 80), nueva: !!nueva, liOk, btnOk, vista,
+      sso: await p.evaluate(() => { const f = document.querySelector('form[action*="customer-sso/login"]'); if (!f) return null;
+        return { metodo: f.method, target: f.target, campos: [...f.elements].map(i => (i.name || i.id || i.tagName) + ':' + i.type + ':' + (i.value ? 'con valor (' + i.value.length + ')' : 'vacío')).slice(0, 15),
+          visible: !!f.offsetParent, padre: (f.parentElement && (f.parentElement.id || f.parentElement.className) || '').toString().slice(0, 60) }; }).catch(() => null),
+      liCruceros: await p.evaluate(() => { const li = [...document.querySelectorAll('li.nav-item')].find(x => /^\s*Cruceros\s*$/i.test(x.innerText)); if (!li) return null;
+        return li.outerHTML.replace(/[?][^"']*/g, '').replace(/\s+/g, ' ').slice(0, 400); }).catch(() => null),
+      textoCrucero: await p.evaluate(() => [...document.querySelectorAll('button,a,h2,h3,h4,label,span')].filter(x => x.offsetParent && /crucer|cruise/i.test(x.innerText) && x.innerText.length < 40).map(x => x.tagName + ':' + x.innerText.trim()).slice(0, 12)).catch(() => []),
       paginas: ctx.pages().map(x => x.url().replace(/\?.*$/, '')),
       enlaces: await p.evaluate(() => [...document.querySelectorAll('a[href*="cruise"],form[action*="cruise"],[onclick*="cruise"],[data-url*="cruise"]')].slice(0, 8).map(e => (e.tagName + ' ' + (e.getAttribute('href') || e.getAttribute('action') || e.getAttribute('data-url') || (e.getAttribute('onclick') || '').slice(0, 80))).replace(/[?#].*$/, ''))).catch(() => []),
       boton: await p.evaluate(() => { const x = [...document.querySelectorAll('button')].find(b => /^ *Buscar( Cruceros)? *$/i.test(b.innerText) && b.offsetParent); if (!x) return null; const fm = x.closest('form');
