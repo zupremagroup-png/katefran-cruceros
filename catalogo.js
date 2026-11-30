@@ -28,7 +28,7 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
     // posibles fuentes de nombres (navieras, barcos, puertos, destinos): se guardan las respuestas JSON del motor de cruceros
     if (/cruise\.traveladvantage\.com/.test(u) && /json/i.test(r.headers()['content-type'] || '')) { try { const buf = await r.body(); let t = buf.toString('utf8'); if (t.includes('�')) t = buf.toString('latin1'); if (t.length > 200 && Object.keys(red).length < 60) red[u] = t.slice(0, 3e6); } catch {} }
   });
-  const [nueva] = await Promise.all([ctx.waitForEvent('page', { timeout: 30000 }).catch(() => null), clic(p, 'button', 'Buscar Cruceros')]);
+  const [nueva] = await Promise.all([ctx.waitForEvent('page', { timeout: 30000 }).catch(() => null), clic(p, 'button', '^ *Buscar( Cruceros)? *$')]);
   const c = nueva || p;
   await c.waitForLoadState('networkidle', { timeout: 90000 }).catch(() => {}); await c.waitForTimeout(6000);
   console.log('pestaña', li, '| itinerarios:', n);
