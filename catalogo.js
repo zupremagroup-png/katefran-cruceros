@@ -84,7 +84,8 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
     // ITINERARIO DÍA POR DÍA (contenido público de la naviera, nada de la cuenta): caché acumulada en itinerarios.json.gz;
     // cada día solo se piden los itinerarios nuevos (máx. 35 min). Puertos: descripción una sola vez por puerto.
     const itF = path.join(dir, 'itinerarios.json.gz');
-    let IT = { it: {}, pu: {} }; try { IT = JSON.parse(zlib.gunzipSync(fs.readFileSync(itF))); } catch {}
+    let IT = { v: 2, it: {}, pu: {} }; try { IT = JSON.parse(zlib.gunzipSync(fs.readFileSync(itF))); } catch {}
+    if (IT.v !== 2) IT = { v: 2, it: {}, pu: {} };   // v1 guardó los puertos sin nombre: se vuelve a pedir todo
     const hi = Object.fromEntries(Object.entries(h).filter(([k]) => !/^content-type$/i.test(k)));
     const faltan = [...new Set(lista.map(x => x.itinerary && x.itinerary.id).filter(Boolean))].filter(id => !IT.it[id]);
     const limite = Date.now() + 35 * 60e3; let hechos = 0, fallos = 0, muestra = false;
@@ -97,10 +98,10 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
         const d = j && (j.data || j), nodes = d && (d.nodes || (d.itinerary && d.itinerary.nodes));
         if (!muestra) { muestra = true; console.log('muestra itinerario', id, JSON.stringify(j).slice(0, 400)); }
         if (!Array.isArray(nodes)) { fallos++; continue; }
-        IT.it[id] = nodes.map(n => { const pn = (n.port && (n.port.name || n.port.portName)) || n.portName || (typeof n.port === 'string' ? n.port : '') || '';
-          const ds = (n.longDescription || n.description || (n.port && n.port.description) || '').toString().replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-          if (pn && ds && !IT.pu[pn]) IT.pu[pn] = ds.slice(0, 900);
-          return [n.dayOffSet != null ? n.dayOffSet : n.dayOffset, pn, n.arrivalTime || '', n.departureTime || ''];
+        // nodo: { port:{code}, description: nombre del puerto, longDescription: actividad del día (cruceros fluviales/tours), dayOffSet, arrivalTime, departureTime }
+        IT.it[id] = nodes.map(n => { const pn = String(n.description || (n.port && (n.port.name || n.port.code)) || '').replace(/\s+/g, ' ').trim();
+          const act = String(n.longDescription || '').replace(/<li>/gi, ' · ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/^ · /, '').trim();
+          return [n.dayOffSet != null ? n.dayOffSet : (n.dayOffset != null ? n.dayOffset : 0), pn, n.arrivalTime || '', n.departureTime || '', act && act !== pn ? act.slice(0, 400) : '', (n.port && n.port.code) || ''];
         });
         hechos++;
       }

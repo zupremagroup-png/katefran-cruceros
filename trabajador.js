@@ -12,7 +12,7 @@ const COMP = fs.readFileSync(path.join(__dirname, 'lib', 'ta_complementos.js'), 
 const sh = c => { try { return execSync(c, { stdio: ['ignore', 'pipe', 'pipe'] }).toString(); } catch (e) { return 'ERROR ' + (e.stderr || e.message).toString().slice(0, 200); } };
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 // si se publica código nuevo del trabajador, este turno termina ordenado y el siguiente arranca con el código nuevo
-const huella = () => ['trabajador.js', 'lib/ta_cabinas.js', 'lib/ta_complementos.js'].map(f => { try { return crypto.createHash('md5').update(fs.readFileSync(path.join(__dirname, f))).digest('hex'); } catch { return ''; } }).join('');
+const huella = () => ['trabajador.js', 'catalogo.js', 'lib/ta_cabinas.js', 'lib/ta_complementos.js', '.github/workflows/trabajador.yml'].map(f => { try { return crypto.createHash('md5').update(fs.readFileSync(path.join(__dirname, f))).digest('hex'); } catch { return ''; } }).join('');
 const HUELLA = huella();
 const dormir = ms => new Promise(r => setTimeout(r, ms));
 
@@ -55,11 +55,30 @@ function subir(msg) {
       const r = await c.evaluate(([pid, a]) => { if (!window.taCabinas) return { error: 'SIN_LECTOR' };
         return taCabinas.cotizar(pid, a, fetch, h => new DOMParser().parseFromString(h, 'text/html')).catch(e => ({ error: String(e).slice(0, 120) })); }, [pid, a])
         .catch(e => ({ error: 'PESTANA ' + e.message.slice(0, 80) }));
+      if (r.noCategoria) return await cotizarNavegador(pid, a, r);   // Carnival, Celestyal…: la redirección necesita navegador
       if (!r.error || !/SESION|SIN_LECTOR|PESTANA/.test(r.error)) return r;
       log('reabriendo sesión de cruceros:', r.error);
       if (!(await abrir())) return { pid, adultos: a, error: 'SESION_CERRADA' };
     }
     return { pid, adultos: a, error: 'SESION' };
+  }
+
+  // segundo intento con navegador real: abre el detalle, espera category.aspx y lee las cabinas desde esa página
+  async function cotizarNavegador(pid, a, previo) {
+    const t0 = Date.now(), pg = await ctx.newPage(); pg.on('dialog', d => d.dismiss().catch(() => {}));
+    await pg.route('**/*', r => ['image', 'media', 'font'].includes(r.request().resourceType()) ? r.abort() : r.continue());
+    try {
+      await pg.goto('https://cruise.traveladvantage.com' + (await c.evaluate(([p, n]) => taCabinas.urlDetalle(p, n), [pid, a])), { waitUntil: 'domcontentloaded', timeout: 90000 });
+      const ok = await pg.waitForURL(/category\.aspx/i, { timeout: 60000 }).then(() => true).catch(() => false);
+      if (/customer\/login/i.test(pg.url())) return { pid, adultos: a, error: 'SESION' };
+      if (!ok) { const tx = await pg.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').slice(0, 300)).catch(() => '');
+        return Object.assign({}, previo, { noCategoria: undefined, via: 'navegador', url: pg.url().replace(/\?.*$/, ''), aviso: tx, ms: Date.now() - t0 }); }
+      await pg.waitForLoadState('load', { timeout: 60000 }).catch(() => {});
+      await pg.evaluate(LIB);
+      const r = await pg.evaluate(([pid, a]) => taCabinas.desdeCategoria(document.documentElement.outerHTML, location.href, pid, a, fetch, h => new DOMParser().parseFromString(h, 'text/html')), [pid, a]);
+      r.via = 'navegador'; return r;
+    } catch (e) { return { pid, adultos: a, error: 'NAVEGADOR ' + e.message.slice(0, 80), ms: Date.now() - t0 }; }
+    finally { await pg.close().catch(() => {}); }
   }
 
   // complementos y total final: categoría cod, tarifa ti → camarote Garantía → página de verificación (sin pasajeros, sin reservar)
@@ -93,7 +112,7 @@ function subir(msg) {
         if (r && r.gran && !r.cargando) { iguales = prev === r.gran ? iguales + 1 : 0; prev = r.gran; if (iguales >= 3) break; }
       }
       marca('leido');
-      if (!r || !r.gran) return fin({ error: 'SIN_TOTAL' });
+      if (!r || !r.gran) return fin({ error: 'SIN_TOTAL', precio: r && r.precio, totales: r && r.totales, pistas: r && r.pistas, pagina: r && r.url });
       return fin({ tarifa: e.nombre, totTA: e.totTA, cabina: cab, gran: r.gran, precio: r.precio, pagos: r.pagos, pistas: r.pistas, secciones: r.secciones });
     } catch (x) { return fin({ error: 'COMPLEMENTOS ' + x.message.slice(0, 80) }); }
     finally { await pg.close().catch(() => {}); }
@@ -102,30 +121,39 @@ function subir(msg) {
   // DIAGNÓSTICO de la ventana «Información del crucero» (contenido público del barco: galería, video, destacados, camarotes).
   // Solo lee la ventana del barco desde la lista de búsqueda; nunca páginas de reserva ni pasajeros.
   async function barcoDiag() {
-    const t0 = Date.now(), red = [], out = { fecha: new Date().toISOString() };
-    const oir = r => { const u = r.url(); if (/nitroapi|ship|gallery|deck|video/i.test(u) && red.length < 60) red.push(r.status() + ' ' + u.slice(0, 200)); };
+    const t0 = Date.now(), red = [], out = { fecha: new Date().toISOString(), v: 2 };
+    const oir = async r => { const u = r.url(); if (!/nitroapi|ship|gallery|deck|video/i.test(u) || red.length >= 40) return;
+      let cuerpo = ''; if (/GetDetails/i.test(u)) { try { cuerpo = (await r.text()).slice(0, 600); } catch {} }
+      red.push({ s: r.status(), u: u.slice(0, 200), cuerpo }); };
     c.on('response', oir);
     try {
       await c.reload({ waitUntil: 'networkidle', timeout: 90000 }).catch(() => {}); await dormir(4000);
-      const bt = await c.evaluate(() => { const b = [...document.querySelectorAll('[title],[data-original-title],[aria-label],button,a,i,span')].find(x => /ver itinerario/i.test(x.getAttribute('title') || x.getAttribute('data-original-title') || x.getAttribute('aria-label') || '') && x.offsetParent);
-        if (!b) return null; b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2, tag: b.tagName, cls: b.className }; });
-      out.boton = bt; if (!bt) { out.error = 'SIN_BOTON'; return out; }
-      await c.mouse.click(bt.x, bt.y); await dormir(5000);
-      const pest = async rx => c.evaluate(r => { const e = [...document.querySelectorAll('a,button,li,[role=tab]')].find(x => new RegExp(r, 'i').test((x.innerText || '').trim()) && x.offsetParent && (x.innerText || '').length < 40);
-        if (!e) return false; e.click(); return true; }, rx);
-      out.info = await pest('^Información del crucero$'); await dormir(4000);
-      const volcar = () => c.evaluate(() => { const m = [...document.querySelectorAll('.modal.show,.modal.in,[role=dialog]')].filter(x => x.offsetParent || getComputedStyle(x).display !== 'none').pop() || document.body;
+      // botón «i» (Ver itinerario) de una tarjeta de barco de MAR (los fluviales tienen otra ventana)
+      const bts = await c.evaluate(() => [...document.querySelectorAll('button,a')].filter(x => /ver itinerario/i.test(x.getAttribute('title') || x.getAttribute('data-original-title') || x.getAttribute('aria-label') || '') && x.offsetParent)
+        .map((b, k) => { let e = b; for (let n = 0; n < 8 && e; n++) e = e.parentElement; return { k, tx: (e && e.innerText || '').replace(/\s+/g, ' ').slice(0, 160) }; }));
+      out.tarjetas = bts.slice(0, 12);
+      const elegido = (bts.find(x => /royal|celebrity|carnival|msc|norwegian|princess|costa|virgin/i.test(x.tx)) || bts[0]);
+      if (!elegido) { out.error = 'SIN_BOTON'; return out; }
+      out.elegido = elegido;
+      await c.evaluate(k => { const b = [...document.querySelectorAll('button,a')].filter(x => /ver itinerario/i.test(x.getAttribute('title') || x.getAttribute('data-original-title') || x.getAttribute('aria-label') || '') && x.offsetParent)[k]; b.scrollIntoView({ block: 'center' }); b.click(); }, elegido.k);
+      await dormir(6000);
+      const modal = c.locator('.modal.show').last();
+      const clicTexto = async (txt) => { try { const el = modal.getByText(txt, { exact: true }).first(); await el.scrollIntoViewIfNeeded({ timeout: 5000 }); await el.click({ timeout: 8000 }); await dormir(5000); return true; } catch (e) { return 'NO: ' + e.message.slice(0, 80); } };
+      const volcar = () => c.evaluate(() => { const m = [...document.querySelectorAll('.modal.show')].pop() || document.body;
         const T = x => (x.innerText || '').replace(/\s+/g, ' ').trim();
-        return { titulo: T(m.querySelector('h1,h2,h3,.modal-title') || m).slice(0, 80), clases: (m.className || '').toString().slice(0, 80),
-          pestanas: [...m.querySelectorAll('a,button,[role=tab]')].map(T).filter(x => x && x.length < 40).slice(0, 40),
-          titulos: [...m.querySelectorAll('h1,h2,h3,h4,h5,.title,.heading')].map(T).filter(Boolean).slice(0, 40),
-          items: [...m.querySelectorAll('li')].map(T).filter(x => x.length > 15 && x.length < 300).slice(0, 25),
-          imgs: [...m.querySelectorAll('img')].map(i => i.currentSrc || i.src || i.getAttribute('data-src') || '').filter(Boolean).slice(0, 60),
-          videos: [...m.querySelectorAll('video,video source,iframe')].map(v => v.currentSrc || v.src || v.getAttribute('data-src') || '').filter(Boolean).slice(0, 10),
-          texto: T(m).slice(0, 2500) }; });
+        const pane = [...m.querySelectorAll('.tab-pane.active,.tab-pane.show')].pop() || m;
+        return { titulo: T(m.querySelector('h1,h2,h3,h4,.modal-title') || m).slice(0, 80),
+          activas: [...m.querySelectorAll('.active')].map(T).filter(x => x && x.length < 40).slice(0, 12),
+          titulos: [...pane.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(T).filter(Boolean).slice(0, 30),
+          items: [...pane.querySelectorAll('li')].map(T).filter(x => x.length > 10 && x.length < 300).slice(0, 25),
+          imgs: [...pane.querySelectorAll('img')].map(i => i.currentSrc || i.src || i.getAttribute('data-src') || '').filter(Boolean).slice(0, 80),
+          fondos: [...pane.querySelectorAll('[style*="background"]')].map(e => (e.getAttribute('style').match(/url\(["']?([^"')]+)/) || [])[1]).filter(Boolean).slice(0, 40),
+          videos: [...pane.querySelectorAll('video,video source,iframe')].map(v => v.currentSrc || v.src || v.getAttribute('data-src') || '').filter(Boolean).slice(0, 10),
+          texto: T(pane).slice(0, 3000), html: pane.innerHTML.replace(/\s+/g, ' ').slice(0, 2500) }; });
+      out.info_clic = await clicTexto('Información del crucero');
       out.informacion = await volcar();
-      for (const [k, rx] of [['galeria', '^Galer[ií]a$'], ['camarotes', '^Camarotes$'], ['datos', '^Datos del barco$'], ['planos', '^Planos de cubierta$']]) {
-        out[k + '_clic'] = await pest(rx); await dormir(3000); const v = await volcar(); out[k] = { imgs: v.imgs, videos: v.videos, titulos: v.titulos, items: v.items, texto: v.texto.slice(0, 1500) };
+      for (const [k, txt] of [['galeria', 'Galería'], ['camarotes', 'Camarotes'], ['datos', 'Datos del barco'], ['planos', 'Planos de cubierta']]) {
+        out[k + '_clic'] = await clicTexto(txt); out[k] = await volcar();
       }
     } catch (e) { out.error = e.message.slice(0, 160); }
     finally { c.off('response', oir); out.red = red; out.ms = Date.now() - t0;

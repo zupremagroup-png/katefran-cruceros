@@ -13,7 +13,7 @@ on:
         default: false
   push:                      # al publicar cambios del trabajador arranca un turno con el código nuevo
     branches: [main]
-    paths: [".github/workflows/trabajador.yml", "trabajador.js", "lib/**"]
+    paths: [".github/workflows/trabajador.yml", "trabajador.js", "catalogo.js", "lib/**"]
 permissions:
   contents: write
   actions: write
@@ -60,7 +60,7 @@ jobs:
           edad=$(node -e "try{const m=require('/tmp/catalogo.meta.json');console.log(Math.round((Date.now()-Date.parse(m.fecha))/36e5))}catch{console.log(999)}")
           echo "catálogo de hace $edad h"; [ "$edad" -ge 20 ] && echo "catalogo=1" >> $GITHUB_ENV || true
           # primera vez de los itinerarios día por día: si aún no existen, se lee el catálogo ya (no espera las 20 h)
-          [ -f datos/itinerarios.json.gz ] || { echo "sin itinerarios todavía: catálogo ahora"; echo "catalogo=1" >> $GITHUB_ENV; }
+          if [ ! -f datos/itinerarios.json.gz ] || ! zcat datos/itinerarios.json.gz | head -c 12 | grep -q '"v":2'; then echo "itinerarios faltan o son de versión vieja: catálogo ahora"; echo "catalogo=1" >> $GITHUB_ENV; fi
       - name: Catálogo completo
         if: env.catalogo == '1'
         timeout-minutes: 60
