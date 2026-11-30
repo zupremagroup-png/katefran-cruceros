@@ -14,7 +14,7 @@ on:
         default: false
   push:                      # al publicar cambios del trabajador arranca un turno con el código nuevo
     branches: [main]
-    paths: [".github/workflows/trabajador.yml", "trabajador.js", "catalogo.js", "lib/**"]
+    paths: [".github/workflows/trabajador.yml", "trabajador.js", "catalogo.js", "lib/**", "scripts/**"]
 permissions:
   contents: write
   actions: write
@@ -32,14 +32,22 @@ jobs:
       #    Con el commit del evento se usaba una sesión vieja y TA la invalidaba (30-nov 14:46 UTC).
       - uses: actions/checkout@v4
         with: { ref: main }
-      - name: Prueba de Telegram (solo si se pidió al ejecutar el flujo)
-        if: ${{ github.event.inputs.probar_telegram == 'true' }}
+      - name: Telegram (prueba si se pidió, o la primera vez que hay bot y todavía no hay chat guardado)
         continue-on-error: true
         env:
           TG_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TA_LLAVE: ${{ secrets.TA_LLAVE }}
+          PROBAR: ${{ github.event.inputs.probar_telegram }}
         run: |
-          curl -s -o /dev/null -w "telegram %{http_code}\n" "https://api.telegram.org/bot$TG_TOKEN/sendMessage" --data-urlencode "chat_id=$TG_CHAT" --data-urlencode "text=✅ Prueba: las alertas de KateFran Cruceros llegan a este chat."
+          [ -z "$TG_TOKEN" ] && { echo "telegram: sin bot todavía"; exit 0; }
+          primera=0; [ -f datos/tg.enc ] || [ -n "$TG_CHAT" ] || primera=1
+          . scripts/tg.sh
+          if [ "$PROBAR" = "true" ] || { [ "$primera" = 1 ] && [ -n "$TG_CHAT" ]; }; then
+            tg "✅ Listo: las alertas de KateFran Cruceros (sesión de Travel Advantage) llegarán a este chat."
+            git config user.name "cruceros-katefran"; git config user.email "actions@users.noreply.github.com"
+            git add datos/tg.enc 2>/dev/null && git commit -qm "Telegram: chat guardado (cifrado)" && { git pull --rebase -q -X ours; git push -q; } || true
+          fi
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm install --no-audit --no-fund
@@ -119,8 +127,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TG_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TA_LLAVE: ${{ secrets.TA_LLAVE }}
         run: |
-          tg() { [ -n "$TG_TOKEN" ] && [ -n "$TG_CHAT" ] && curl -s -o /dev/null -w "telegram %{http_code}\n" "https://api.telegram.org/bot$TG_TOKEN/sendMessage" --data-urlencode "chat_id=$TG_CHAT" --data-urlencode "text=$1" || echo "telegram sin configurar"; }
+          . scripts/tg.sh
           est=$(node -e "try{console.log(require('./datos/estado.json').sesion)}catch{console.log('')}")
           tit="⚠️ Sesión de Travel Advantage cerrada: los precios en vivo están detenidos"
           abierto=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "Sesión de Travel Advantage cerrada in:title" --json number -q '.[0].number' 2>/dev/null)
