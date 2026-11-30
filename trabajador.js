@@ -22,7 +22,7 @@ function cifrar(txt) {   // formato OpenSSL «Salted__» + pbkdf2-sha256 10000 i
   return Buffer.concat([Buffer.from('Salted__'), sal, c.update(txt), c.final()]);
 }
 function subir(msg) {
-  sh('git add -A cola vivo datos/estado.json datos/sesion.enc');
+  sh('git add -A cola vivo barcos datos/estado.json datos/sesion.enc');
   if (!/nothing to commit/.test(sh(`git commit -q -m "${msg}"`))) {
     for (let i = 0; i < 4; i++) { const r = sh('git pull --rebase -q -X ours && git push -q'); if (!/^ERROR/.test(r)) return true; sh('git rebase --abort'); }
     log('no se pudo subir', msg);
@@ -161,10 +161,84 @@ function subir(msg) {
     return out;
   }
 
+  // ==== INFORMACIÓN DEL BARCO (contenido público de la naviera) → barcos/<shipId>.json ====
+  // La ventana del barco solo se abre desde una tarjeta de resultados: se cambia la respuesta de la búsqueda por un
+  // crucero de ese barco (tomado del catálogo) y se abre su ventana «Información del crucero». Un barco por vuelta libre.
+  fs.mkdirSync('barcos', { recursive: true });
+  let PORBARCO = null;
+  function porBarco() {
+    if (PORBARCO) return PORBARCO; PORBARCO = new Map();
+    try { const zl = require('zlib'); for (const x of JSON.parse(zl.gunzipSync(fs.readFileSync('datos/catalogo.json.gz')))) { const id = x.ship && x.ship.id; if (id && !PORBARCO.has(id)) PORBARCO.set(id, x); } }
+    catch (e) { log('barcos: sin catálogo local', e.message.slice(0, 80)); }
+    return PORBARCO;
+  }
+  const LEER_PANEL = () => {
+    const m = [...document.querySelectorAll('.modal.show')].pop(); if (!m) return null;
+    const T = x => (x && x.innerText || '').replace(/\s+/g, ' ').trim();
+    const pane = [...m.querySelectorAll('.tab-pane.active')].filter(p => p.offsetParent).pop() || m;
+    const imgs = [...new Set([...pane.querySelectorAll('img')].map(i => (i.currentSrc || i.src || i.getAttribute('data-src') || '').replace(/\/\/content\//, '/content/')).filter(u => /odysol|content\/images/i.test(u) && !/logo_/i.test(u)))];
+    const videos = [...pane.querySelectorAll('video,video source,iframe')].map(v => v.currentSrc || v.src || v.getAttribute('data-src') || '').filter(Boolean);
+    const lis = [...pane.querySelectorAll('li')].map(T).filter(x => x.length > 3 && x.length < 320);
+    const ps = [...pane.querySelectorAll('p,div')].filter(e => !e.querySelector('div,p,li,img,ul') && T(e).length > 120).map(T);
+    // tarjetas: bloque con UNA imagen y su texto (Comida, Bares, Entretenimiento, camarotes…)
+    const tarjetas = [];
+    for (const im of pane.querySelectorAll('img')) {
+      let e = im.parentElement; for (let k = 0; k < 5 && e && e !== pane; k++) { if (e.querySelectorAll('img').length > 1) break; if (T(e).length > 8) break; e = e.parentElement; }
+      if (!e || e === pane || e.querySelectorAll('img').length > 1) continue;
+      const tx = T(e); if (!tx) continue;
+      tarjetas.push({ img: (im.currentSrc || im.src || '').replace(/\/\/content\//, '/content/'), tx: tx.replace(/\+\s*M[aá]s\s*$/i, '').slice(0, 600), alt: im.alt || '' });
+    }
+    return { imgs, videos, lis, ps, tarjetas, texto: T(pane).slice(0, 4000) };
+  };
+  async function leerBarco(shipId) {
+    const rec = porBarco().get(shipId); if (!rec) return { error: 'SIN_CRUCERO' };
+    const t0 = Date.now(), out = { id: shipId, fecha: new Date().toISOString() };
+    const ruta = async route => { try { const r = await route.fetch(); const j = await r.json(); if (j && j.data) { j.data.list = [rec]; j.data.total = 1; } await route.fulfill({ response: r, json: j }); } catch { await route.continue().catch(() => {}); } };
+    await c.route(/nitroapi\/v2\/cruise\?/, ruta);
+    try {
+      await c.reload({ waitUntil: 'networkidle', timeout: 90000 }).catch(() => {}); await dormir(3000);
+      const ok = await c.evaluate(() => { const b = [...document.querySelectorAll('button,a')].find(x => /ver itinerario/i.test(x.getAttribute('title') || x.getAttribute('data-original-title') || x.getAttribute('aria-label') || '') && x.offsetParent); if (!b) return false; b.scrollIntoView({ block: 'center' }); b.click(); return true; });
+      if (!ok) return Object.assign(out, { error: 'SIN_BOTON' });
+      await dormir(5000);
+      const modal = c.locator('.modal.show').last();
+      const clic = async txt => { try { const el = modal.getByText(txt, { exact: true }).first(); await el.scrollIntoViewIfNeeded({ timeout: 5000 }); await el.click({ timeout: 8000 }); await dormir(3500); return true; } catch { return false; } };
+      if (!(await clic('Información del crucero'))) return Object.assign(out, { error: 'SIN_PESTANA' });
+      await clic('Información del barco');
+      const info = await c.evaluate(LEER_PANEL);
+      const gal = (await clic('Galería')) ? await c.evaluate(LEER_PANEL) : null;
+      const cam = (await clic('Camarotes')) ? await c.evaluate(LEER_PANEL) : null;
+      const dat = (await clic('Datos del barco')) ? await c.evaluate(LEER_PANEL) : null;
+      out.raw = { info, gal, cam, dat };
+      out.ms = Date.now() - t0;
+      return out;
+    } catch (e) { return Object.assign(out, { error: e.message.slice(0, 120) }); }
+    finally { await c.unroute(/nitroapi\/v2\/cruise\?/, ruta).catch(() => {}); await c.keyboard.press('Escape').catch(() => {});
+      await c.reload({ waitUntil: 'networkidle', timeout: 90000 }).catch(() => {}); await c.evaluate(LIB).catch(() => {}); }
+  }
+  function compactarBarco(o) {
+    const r = o.raw || {}, info = r.info || {}, limpia = u => u.replace(/^https?:\/\/contents\.odysol\.com\/+/i, 'https://contents.odysol.com/');
+    const hl = (info.lis || []).filter(x => !/\+\s*M[aá]s/i.test(x) && x.length < 220).slice(0, 10);
+    const desc = (info.ps || []).sort((a, b) => b.length - a.length)[0] || '';
+    const sec = {}; (info.tarjetas || []).slice(1).forEach(t => { const m = t.tx.match(/^(\S+(?:\s\S+){0,3}?)\s+(.*)$/); const tit = m ? m[1] : t.tx; (sec[tit] = sec[tit] || []).push({ n: t.alt || tit, img: limpia(t.img), d: m ? m[2] : '' }); });
+    const gal = [...new Set(((r.gal && r.gal.imgs) || []).map(limpia).map(u => u.replace('/Images/', '/images/')))];
+    const cam = ((r.cam && r.cam.tarjetas) || []).map(t => { const mm = t.tx.match(/^(.*?)\s+Ver m[aá]s\s*(.*)$/i); return { n: mm ? mm[1] : t.tx.slice(0, 60), img: limpia(t.img), d: mm ? mm[2].replace(/cubiertas:/i, '· Cubiertas:') : '' }; });
+    const dat = ((r.dat && r.dat.texto) || '').replace(/Nota:.*$/i, '').split(/\s(?=[A-Z][A-Za-z\/\- ]{2,30}:\s)/).map(x => x.split(/:\s/)).filter(x => x.length >= 2 && x[0].length < 40).map(x => [x[0].trim(), x.slice(1).join(': ').trim()]);
+    const vid = (info.videos || []).find(Boolean) || '';
+    return { id: o.id, fecha: o.fecha, hl, desc, vid, gal, sec: Object.keys(sec).map(k => ({ t: k, items: sec[k] })), cam, dat };
+  }
+  async function siguienteBarco() {
+    const ids = [...porBarco().keys()].filter(id => !fs.existsSync(path.join('barcos', id + '.raw.json')) && !fs.existsSync(path.join('barcos', id + '.err')));
+    if (!ids.length) return false;
+    const id = ids[0], o = await leerBarco(id);
+    if (o.error || !o.raw || !o.raw.info) { fs.writeFileSync(path.join('barcos', id + '.err'), JSON.stringify({ error: o.error || 'SIN_DATOS', fecha: new Date().toISOString() })); log('barco', id, 'error', o.error); }
+    else { fs.writeFileSync(path.join('barcos', id + '.json'), JSON.stringify(compactarBarco(o))); fs.writeFileSync(path.join('barcos', id + '.raw.json'), JSON.stringify(o.raw)); log('barco', id, 'ok', o.ms + ' ms'); }
+    return true;
+  }
+
   if (!(await abrir())) { log('sesión: CERRADA'); estado('CERRADA'); subir('Trabajador: sesión cerrada'); await b.close(); process.exit(2); }
   log('sesión: ACTIVA · trabajando hasta', new Date(FIN).toISOString());
   await guardar(); estado('ACTIVA'); subir('Trabajador: inicio');
-  let ultGuardado = Date.now(), ultLatido = Date.now(), hechos = 0;
+  let ultGuardado = Date.now(), ultLatido = Date.now(), hechos = 0, barcosHechos = 0;
 
   while (Date.now() < FIN - 4 * 60e3) {
     sh('git pull --rebase -q -X ours');
@@ -194,8 +268,15 @@ function subir(msg) {
       await guardar(); ultGuardado = Date.now();
     }
     if (Date.now() - ultLatido > 5 * 60e3) { estado('ACTIVA'); ultLatido = Date.now(); subir('Latido'); }
+    // tiempo libre (sin pedidos en cola): leer la información de un barco más; se sube cada 5 barcos
+    if (!fs.readdirSync('cola').some(f => f.endsWith('.json')) && Date.now() < FIN - 10 * 60e3) {
+      const hubo = await siguienteBarco().catch(e => { log('barco error', e.message); return false; });
+      if (hubo && (++barcosHechos % 5 === 0)) subir('Barcos: información (' + fs.readdirSync('barcos').filter(f => /^\d+\.json$/.test(f)).length + ')');
+      if (hubo) continue;
+    }
     await dormir(3000);
   }
+  subir('Barcos: información (' + fs.readdirSync('barcos').filter(f => /^\d+\.json$/.test(f)).length + ')');
   await guardar(); estado('PAUSA'); subir(`Trabajador: fin de turno (${hechos} cotizaciones)`);
   log('fin de turno ·', hechos, 'cotizaciones'); await b.close();
 })().catch(e => { console.log('ERROR', e.message); process.exit(1); });

@@ -56,6 +56,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release download catalogo -p catalogo.meta.json -D /tmp --clobber 2>/dev/null || true
+          gh release download catalogo -p catalogo.json.gz -D datos --clobber 2>/dev/null || true   # el trabajador lo usa para abrir la ventana de cada barco
           mkdir -p datos; gh release download catalogo -p itinerarios.json.gz -D datos --clobber 2>/dev/null || true
           edad=$(node -e "try{const m=require('/tmp/catalogo.meta.json');console.log(Math.round((Date.now()-Date.parse(m.fecha))/36e5))}catch{console.log(999)}")
           echo "catálogo de hace $edad h"; [ "$edad" -ge 20 ] && echo "catalogo=1" >> $GITHUB_ENV || true
