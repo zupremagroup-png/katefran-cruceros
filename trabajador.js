@@ -47,6 +47,7 @@ function subir(msg) {
     await clic(p, 'li.nav-item', '^\\s*Cruceros\\s*$'); await p.waitForTimeout(2500);
     const [nueva] = await Promise.all([ctx.waitForEvent('page', { timeout: 30000 }).catch(() => null), clic(p, 'button', 'Buscar Cruceros')]);
     c = nueva || p; await c.waitForLoadState('networkidle', { timeout: 90000 }).catch(() => {});
+    log('pestaña de cruceros:', c.url().replace(/\?.*$/, ''), '|', (await c.title().catch(() => '')).slice(0, 60));
     await c.evaluate(LIB);
     return true;
   }
