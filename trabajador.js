@@ -215,21 +215,7 @@ function subir(msg) {
     finally { await c.unroute(/nitroapi\/v2\/cruise\?/, ruta).catch(() => {}); await c.keyboard.press('Escape').catch(() => {});
       await c.reload({ waitUntil: 'networkidle', timeout: 90000 }).catch(() => {}); await c.evaluate(LIB).catch(() => {}); }
   }
-  function compactarBarco(o) {
-    const r = o.raw || {}, info = r.info || {}, limpia = u => u.replace(/^https?:\/\/contents\.odysol\.com\/+/i, 'https://contents.odysol.com/');
-    const hl = (info.lis || []).filter(x => !/\+\s*M[aá]s/i.test(x) && x.length < 220).slice(0, 10);
-    const desc = (info.ps || []).sort((a, b) => b.length - a.length)[0] || '';
-    const sec = {}; (info.tarjetas || []).slice(1).forEach(t => { const m = t.tx.match(/^(\S+(?:\s\S+){0,3}?)\s+(.*)$/); const tit = m ? m[1] : t.tx; (sec[tit] = sec[tit] || []).push({ n: t.alt || tit, img: limpia(t.img), d: m ? m[2] : '' }); });
-    const gal = [...new Set(((r.gal && r.gal.imgs) || []).map(limpia).map(u => u.replace('/Images/', '/images/')))];
-    const cam = ((r.cam && r.cam.tarjetas) || []).map(t => { const mm = t.tx.match(/^(.*?)\s+Ver m[aá]s\s*(.*)$/i); return { n: mm ? mm[1] : t.tx.slice(0, 60), img: limpia(t.img), d: mm ? mm[2].replace(/cubiertas:/i, '· Cubiertas:') : '' }; });
-    const dat = ((r.dat && r.dat.texto) || '').replace(/Nota:.*$/i, '').split(/\s(?=[A-Z][A-Za-z\/\- ]{2,30}:\s)/).map(x => x.split(/:\s/)).filter(x => x.length >= 2 && x[0].length < 40).map(x => [x[0].trim(), x.slice(1).join(': ').trim()]);
-    const vid = (info.videos || []).find(Boolean) || '';
-    // textos en inglés ya traducidos (barcos/_es.json, se repiten entre barcos de la misma naviera)
-    let D = {}; try { D = JSON.parse(fs.readFileSync(path.join('barcos', '_es.json'), 'utf8')); } catch {}
-    const E = t => D[String(t || '').trim()] || t;
-    return { id: o.id, fecha: o.fecha, hl: hl.map(E), desc: E(desc), vid, gal,
-      sec: Object.keys(sec).map(k => ({ t: k, items: sec[k].map(x => Object.assign(x, { d: E(x.d) })) })), cam: cam.map(x => Object.assign(x, { d: E(x.d) })), dat };
-  }
+  const { compactarBarco } = require('./lib/compactar_barco');
   const SALTAR = new Set(); let sinBoton = 0, pausaBarcos = false;
   async function siguienteBarco() {
     if (pausaBarcos) return false;
