@@ -112,7 +112,7 @@ function subir(msg) {
         if (r && r.gran && !r.cargando) { iguales = prev === r.gran ? iguales + 1 : 0; prev = r.gran; if (iguales >= 3) break; }
       }
       marca('leido');
-      if (!r || !r.gran) return fin({ error: 'SIN_TOTAL', precio: r && r.precio, totales: r && r.totales, pistas: r && r.pistas, pagina: r && r.url });
+      if (!r || !r.gran) return fin({ error: 'SIN_TOTAL', precio: r && r.precio, totales: r && r.totales, pistas: r && r.pistas, pagina: r && r.url, bloqueOpc: r && r.bloqueOpc });
       return fin({ tarifa: e.nombre, totTA: e.totTA, cabina: cab, gran: r.gran, precio: r.precio, pagos: r.pagos, pistas: r.pistas, prepago: r.prepago, bloqueOpc: r.bloqueOpc, secciones: r.secciones });
     } catch (x) { return fin({ error: 'COMPLEMENTOS ' + x.message.slice(0, 80) }); }
     finally { await pg.close().catch(() => {}); }
