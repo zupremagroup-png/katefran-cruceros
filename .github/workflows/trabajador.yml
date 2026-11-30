@@ -42,6 +42,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release download catalogo -p catalogo.meta.json -D /tmp --clobber 2>/dev/null || true
+          mkdir -p datos; gh release download catalogo -p itinerarios.json.gz -D datos --clobber 2>/dev/null || true
           edad=$(node -e "try{const m=require('/tmp/catalogo.meta.json');console.log(Math.round((Date.now()-Date.parse(m.fecha))/36e5))}catch{console.log(999)}")
           echo "catálogo de hace $edad h"; [ "$edad" -ge 20 ] && echo "catalogo=1" >> $GITHUB_ENV || true
       - name: Catálogo completo
@@ -59,6 +60,7 @@ jobs:
           if [ "$catalogo" = "1" ] && [ -n "$(find datos/catalogo.json.gz -mmin -70 2>/dev/null)" ]; then
             gh release view catalogo >/dev/null 2>&1 || gh release create catalogo --title "Catálogo de cruceros" --notes "Se reemplaza cada día"
             gh release upload catalogo datos/catalogo.json.gz datos/catalogo.meta.json datos/maestros.json --clobber
+            [ -f datos/itinerarios.json.gz ] && gh release upload catalogo datos/itinerarios.json.gz --clobber || true
           fi
           touch datos/registro.log; tail -n 400 datos/registro.log > /tmp/r && mv /tmp/r datos/registro.log
           git add datos/sesion.enc datos/registro.log

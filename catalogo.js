@@ -80,6 +80,34 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
     fs.writeFileSync(catF, zlib.gzipSync(JSON.stringify(lista)));
     fs.writeFileSync(metaF, JSON.stringify({ fecha: new Date().toISOString(), n: lista.length, total, salidas: nSal }));
     console.log('catálogo:', lista.length, 'de', total, 'itinerarios |', nSal, 'salidas');
+
+    // ITINERARIO DÍA POR DÍA (contenido público de la naviera, nada de la cuenta): caché acumulada en itinerarios.json.gz;
+    // cada día solo se piden los itinerarios nuevos (máx. 35 min). Puertos: descripción una sola vez por puerto.
+    const itF = path.join(dir, 'itinerarios.json.gz');
+    let IT = { it: {}, pu: {} }; try { IT = JSON.parse(zlib.gunzipSync(fs.readFileSync(itF))); } catch {}
+    const hi = Object.fromEntries(Object.entries(h).filter(([k]) => !/^content-type$/i.test(k)));
+    const faltan = [...new Set(lista.map(x => x.itinerary && x.itinerary.id).filter(Boolean))].filter(id => !IT.it[id]);
+    const limite = Date.now() + 35 * 60e3; let hechos = 0, fallos = 0, muestra = false;
+    console.log('itinerarios: en caché', Object.keys(IT.it).length, '| nuevos por pedir', faltan.length);
+    for (let i = 0; i < faltan.length && Date.now() < limite; i += 8) {
+      const lote = faltan.slice(i, i + 8);
+      const rs = await c.evaluate(async ([ids, h]) => Promise.all(ids.map(async id => { try {
+        const r = await fetch('/nitroapi/v2/cruise/itinerary/' + id, { headers: h, credentials: 'include' }); return [id, r.ok ? await r.json() : { error: r.status }]; } catch (e) { return [id, { error: String(e).slice(0, 80) }]; } })), [lote, hi]);
+      for (const [id, j] of rs) {
+        const d = j && (j.data || j), nodes = d && (d.nodes || (d.itinerary && d.itinerary.nodes));
+        if (!muestra) { muestra = true; console.log('muestra itinerario', id, JSON.stringify(j).slice(0, 400)); }
+        if (!Array.isArray(nodes)) { fallos++; continue; }
+        IT.it[id] = nodes.map(n => { const pn = (n.port && (n.port.name || n.port.portName)) || n.portName || (typeof n.port === 'string' ? n.port : '') || '';
+          const ds = (n.longDescription || n.description || (n.port && n.port.description) || '').toString().replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+          if (pn && ds && !IT.pu[pn]) IT.pu[pn] = ds.slice(0, 900);
+          return [n.dayOffSet != null ? n.dayOffSet : n.dayOffset, pn, n.arrivalTime || '', n.departureTime || ''];
+        });
+        hechos++;
+      }
+      if (fallos > 40 && !hechos) { console.log('itinerarios: la API no responde, se deja para mañana'); break; }
+    }
+    if (hechos) fs.writeFileSync(itF, zlib.gzipSync(JSON.stringify(IT)));
+    console.log('itinerarios: nuevos', hechos, '| fallos', fallos, '| total en caché', Object.keys(IT.it).length, '| puertos con texto', Object.keys(IT.pu).length);
   }
   fs.writeFileSync(f, JSON.stringify(await ctx.storageState()));   // sesión renovada para la próxima
   await b.close();
