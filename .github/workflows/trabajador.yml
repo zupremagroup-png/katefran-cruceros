@@ -59,6 +59,8 @@ jobs:
           mkdir -p datos; gh release download catalogo -p itinerarios.json.gz -D datos --clobber 2>/dev/null || true
           edad=$(node -e "try{const m=require('/tmp/catalogo.meta.json');console.log(Math.round((Date.now()-Date.parse(m.fecha))/36e5))}catch{console.log(999)}")
           echo "catálogo de hace $edad h"; [ "$edad" -ge 20 ] && echo "catalogo=1" >> $GITHUB_ENV || true
+          # primera vez de los itinerarios día por día: si aún no existen, se lee el catálogo ya (no espera las 20 h)
+          [ -f datos/itinerarios.json.gz ] || { echo "sin itinerarios todavía: catálogo ahora"; echo "catalogo=1" >> $GITHUB_ENV; }
       - name: Catálogo completo
         if: env.catalogo == '1'
         timeout-minutes: 60
