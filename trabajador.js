@@ -113,7 +113,27 @@ function subir(msg) {
       }
       marca('leido');
       if (!r || !r.gran) return fin({ error: 'SIN_TOTAL', precio: r && r.precio, totales: r && r.totales, pistas: r && r.pistas, pagina: r && r.url, bloqueOpc: r && r.bloqueOpc });
-      return fin({ tarifa: e.nombre, totTA: e.totTA, cabina: cab, gran: r.gran, precio: r.precio, pagos: r.pagos, pistas: r.pistas, prepago: r.prepago, propMontos: r.propMontos, bloqueOpc: r.bloqueOpc, secciones: r.secciones });
+      // casillas de complementos sin precio (Norwegian): probar cada una (marcar → nuevo Gran total → desmarcar); máx. ~2 min
+      let opc = null;
+      try {
+        const lista = await pg.evaluate(() => taComp.opciones());
+        if (lista && lista.length && !(r.secciones || []).length) {
+          opc = []; const base = r.gran, tope = Date.now() + 150000;
+          const esperarGran = async (cond) => { for (let k = 0; k < 12; k++) { await dormir(2000); const x = await pg.evaluate(() => taComp.ocupado() ? null : taComp.leer().gran).catch(() => null); if (x && cond(x)) return x; } return null; };
+          for (const o of lista.slice(0, 8)) {
+            if (o.bloq || Date.now() > tope) { opc.push(Object.assign(o, { con: null })); continue; }
+            await pg.evaluate(i => taComp.tocarOpcion(i), o.i);
+            const g2 = await esperarGran(x => Math.abs(x - base) > 0.5);
+            await pg.evaluate(i => taComp.tocarOpcion(i), o.i);
+            const g3 = await esperarGran(x => Math.abs(x - base) <= 0.5);
+            opc.push(Object.assign(o, { con: g2, volvio: !!g3 }));
+            if (!g3) break;   // si no volvió al total original, no se sigue tocando
+          }
+          marca('opciones');
+        }
+      } catch (x) { log('opciones', x.message.slice(0, 80)); }
+      const prepF = await pg.evaluate(() => taComp.prepForm()).catch(() => null);
+      return fin({ opciones: opc, prepForm: prepF, tarifa: e.nombre, totTA: e.totTA, cabina: cab, gran: r.gran, precio: r.precio, pagos: r.pagos, pistas: r.pistas, prepago: r.prepago, propMontos: r.propMontos, bloqueOpc: r.bloqueOpc, secciones: r.secciones });
     } catch (x) { return fin({ error: 'COMPLEMENTOS ' + x.message.slice(0, 80) }); }
     finally { await pg.close().catch(() => {}); }
   }
