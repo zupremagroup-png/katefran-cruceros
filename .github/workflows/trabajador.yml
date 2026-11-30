@@ -1,4 +1,5 @@
 name: Cruceros — catálogo diario y cabinas en vivo
+# Renovación de sesión: si queda CERRADA, Francisco actualiza el secreto TA_SESSION y un push o «Run workflow» arranca el turno.
 # Único dueño de la sesión de Travel Advantage (TA cambia la sesión en cada uso: nunca usarla en dos lugares a la vez).
 # Turnos de ~6 h: al empezar revisa la sesión y, una vez al día, lee el catálogo completo; luego atiende «precio exacto» en vivo.
 # Secretos (los pone Francisco): TA_LLAVE (cifra la sesión) y TA_SESSION (solo la primera vez o si la sesión se cerró).
