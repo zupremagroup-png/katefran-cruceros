@@ -12,6 +12,7 @@ on:
 permissions:
   contents: write
   actions: write
+  issues: write
 concurrency:
   group: ta-sesion
   cancel-in-progress: false
@@ -89,3 +90,23 @@ jobs:
         run: |
           d=$(( ($(date +%s) - INICIO) / 60 )); echo "turno de $d min"
           if [ "$d" -ge 30 ]; then gh workflow run trabajador.yml --ref main -R "$GITHUB_REPOSITORY" && echo "próximo turno pedido"; else echo "turno corto: no se encadena (revisar sesión)"; fi
+      - name: Alerta si la sesión de Travel Advantage se cerró (GitHub avisa por correo al dueño del repositorio)
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          est=$(node -e "try{console.log(require('./datos/estado.json').sesion)}catch{console.log('')}")
+          tit="⚠️ Sesión de Travel Advantage cerrada: los precios en vivo están detenidos"
+          abierto=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "Sesión de Travel Advantage cerrada in:title" --json number -q '.[0].number' 2>/dev/null)
+          if [ "$est" = "CERRADA" ] || [ "${{ job.status }}" = "failure" -a -z "$(ls datos/sesion.enc 2>/dev/null)" ]; then
+            if [ -z "$abierto" ]; then
+              printf '%s\n\n%s\n%s\n%s\n' "El trabajador en la nube encontró la sesión de Travel Advantage cerrada ($(date -u +%F' '%H:%M) UTC)." \
+                "Mientras tanto, la web muestra los precios del catálogo y el botón de precio en vivo responde «no pudimos consultar»." \
+                "Qué hacer: iniciar sesión en Travel Advantage, copiar la sesión nueva y pegarla en el secreto TA_SESSION del repositorio (Settings → Secrets → Actions)." \
+                "Luego ejecutar el flujo «Cruceros — catálogo diario y cabinas en vivo» (Actions → Run workflow). Este aviso se cierra solo cuando la sesión vuelve a estar activa." > /tmp/aviso.md
+              gh issue create -R "$GITHUB_REPOSITORY" --title "$tit" --body-file /tmp/aviso.md && echo "alerta creada"
+            fi
+          elif [ -n "$abierto" ] && [ "$est" = "ACTIVA" -o "$est" = "PAUSA" ]; then
+            gh issue close "$abierto" -R "$GITHUB_REPOSITORY" --comment "La sesión volvió a estar activa ($(date -u +%F' '%H:%M) UTC). Precios en vivo funcionando." && echo "alerta cerrada"
+          fi
