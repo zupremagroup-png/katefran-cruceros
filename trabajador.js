@@ -62,11 +62,15 @@ function subir(msg) {
       await p.evaluate(() => { document.querySelectorAll('a[aria-controls="cruises"]').forEach(a => a.click());
         const pane = document.querySelector('#cruises'); if (pane && !pane.offsetParent) { document.querySelectorAll('.tab-pane.active').forEach(x => x.classList.remove('active', 'show')); pane.classList.add('active', 'show'); } }).catch(() => {});
       await p.waitForTimeout(2000);
+      global.RED = []; const onReq = r => { if (!/\.(png|jpe?g|svg|gif|woff2?|css)(\?|$)/i.test(r.url())) RED.push(r.method() + ' ' + r.url().replace(/[?#].*$/, '')); };
+      const onCon = m => { if (m.type() === 'error') RED.push('CONSOLA ' + m.text().slice(0, 160)); };
+      const onPop = d => { RED.push('DIALOGO ' + d.type() + ' ' + d.message().slice(0, 120)); d.dismiss().catch(() => {}); };
+      p.on('request', onReq); p.on('console', onCon); p.on('dialog', onPop); setTimeout(() => { p.off('request', onReq); p.off('console', onCon); p.off('dialog', onPop); }, 45000);
       const [nv] = await Promise.all([ctx.waitForEvent('page', { timeout: 40000 }).catch(() => null),
         p.evaluate(() => { const b = document.getElementById('SearchBTN') || [...document.querySelectorAll('#cruises button')].find(x => /Buscar/i.test(x.innerText)); if (b) b.click(); return !!b; }).catch(() => false)]);
       if (!nv) await p.waitForURL(/cruise\.traveladvantage\.com/i, { timeout: 30000 }).catch(() => {}); return [nv]; })();
     c = nueva || p; await c.waitForLoadState('networkidle', { timeout: 90000 }).catch(() => {});
-    const diagP = { fecha: new Date().toISOString(), url: c.url().replace(/\?.*$/, ''), titulo: (await c.title().catch(() => '')).slice(0, 80), nueva: !!nueva, liOk, btnOk, vista,
+    const diagP = { fecha: new Date().toISOString(), url: c.url().replace(/\?.*$/, ''), titulo: (await c.title().catch(() => '')).slice(0, 80), nueva: !!nueva, liOk, btnOk, vista, red: (global.RED || []).slice(0, 40),
       panel: await p.evaluate(() => { const pane = document.querySelector('#cruises'); if (!pane) return 'sin #cruises';
         return { activo: pane.className.slice(0, 60), visible: !!pane.offsetParent, controles: [...pane.querySelectorAll('button,a,input,select')].map(x => x.tagName + ':' + (x.type || '') + ':' + (x.id || x.name || '') + ':' + (x.innerText || x.value || '').trim().slice(0, 25)).slice(0, 15) }; }).catch(e => 'err ' + e.message),
       codigo: await p.evaluate(async () => { const out = [];
