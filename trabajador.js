@@ -113,7 +113,7 @@ function subir(msg) {
       }
       marca('leido');
       if (!r || !r.gran) return fin({ error: 'SIN_TOTAL', precio: r && r.precio, totales: r && r.totales, pistas: r && r.pistas, pagina: r && r.url, bloqueOpc: r && r.bloqueOpc });
-      return fin({ tarifa: e.nombre, totTA: e.totTA, cabina: cab, gran: r.gran, precio: r.precio, pagos: r.pagos, pistas: r.pistas, prepago: r.prepago, bloqueOpc: r.bloqueOpc, secciones: r.secciones });
+      return fin({ tarifa: e.nombre, totTA: e.totTA, cabina: cab, gran: r.gran, precio: r.precio, pagos: r.pagos, pistas: r.pistas, prepago: r.prepago, propMontos: r.propMontos, bloqueOpc: r.bloqueOpc, secciones: r.secciones });
     } catch (x) { return fin({ error: 'COMPLEMENTOS ' + x.message.slice(0, 80) }); }
     finally { await pg.close().catch(() => {}); }
   }
@@ -247,9 +247,15 @@ function subir(msg) {
     if (ped.length) {
       for (const f of ped.slice(0, 6)) {
         const pz = f.replace('.json', '').split('-'), pid = +pz[0], a = +pz[1];
-        const t = Date.now(); const r = pz[2] ? await complementos(pid, a, pz[2].slice(1), +pz[3]) : await cotizar(pid, a);
+        const t = Date.now(); let r = pz[2] ? await complementos(pid, a, pz[2].slice(1), +pz[3]) : await cotizar(pid, a);
         if (r.error === 'SESION_CERRADA') { estado('CERRADA'); fs.unlinkSync(path.join('cola', f)); subir('Trabajador: sesión cerrada'); await b.close(); process.exit(2); }
         r.fecha = r.fecha || new Date().toISOString();   // también en errores: la web sabe que ya se validó
+        // ⛔ barrera de privacidad: nada que parezca lista o datos de pasajeros llega al repositorio público
+        if (/Select passenger|Add new profile|Seleccionar pasajero|pasaporte|passport|fecha de nacimiento|date of birth/i.test(JSON.stringify(r))) {
+          for (const k of ['prepago', 'bloqueOpc', 'pistas', 'totales', 'pagos', 'precio']) delete r[k];
+          if (/Select passenger|Add new profile|Seleccionar pasajero|pasaporte|passport|fecha de nacimiento|date of birth/i.test(JSON.stringify(r))) r = { pid: r.pid, adultos: r.adultos, error: 'PRIVACIDAD', fecha: new Date().toISOString() };
+          log('privacidad: se limpiaron campos de', f);
+        }
         fs.writeFileSync(path.join('vivo', f), JSON.stringify(r));
         fs.unlinkSync(path.join('cola', f)); hechos++;
         log('cotizado', f, r.error || (r.secciones ? r.secciones.length + ' secciones de complementos' : (r.categorias || []).length + ' categorías'), Math.round((Date.now() - t) / 1000) + ' s');
