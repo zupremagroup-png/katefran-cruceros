@@ -65,6 +65,10 @@ function subir(msg) {
       global.RED = []; const onReq = r => { if (!/\.(png|jpe?g|svg|gif|woff2?|css)(\?|$)/i.test(r.url())) RED.push(r.method() + ' ' + r.url().replace(/[?#].*$/, '')); };
       const onCon = m => { if (m.type() === 'error') RED.push('CONSOLA ' + m.text().slice(0, 160)); };
       const onPop = d => { RED.push('DIALOGO ' + d.type() + ' ' + d.message().slice(0, 120)); d.dismiss().catch(() => {}); };
+      const onRes = async r => { if (/jwtEncryption/i.test(r.url())) { let t = ''; try { t = await r.text(); } catch {}
+        let info = 'RESPUESTA ' + r.status() + ' largo ' + t.length; try { const j = JSON.parse(t); info += ' claves ' + Object.keys(j).join(',') + ' ' + JSON.stringify(Object.fromEntries(Object.entries(j).filter(([k, v]) => typeof v !== 'string' || v.length < 60))).slice(0, 200); } catch { info += ' texto ' + t.replace(/\s+/g, ' ').replace(/[A-Za-z0-9_-]{30,}/g, '[largo]').slice(0, 200); }
+        RED.push(info); } };
+      p.on('response', onRes); setTimeout(() => p.off('response', onRes), 45000);
       p.on('request', onReq); p.on('console', onCon); p.on('dialog', onPop); setTimeout(() => { p.off('request', onReq); p.off('console', onCon); p.off('dialog', onPop); }, 45000);
       const [nv] = await Promise.all([ctx.waitForEvent('page', { timeout: 40000 }).catch(() => null),
         p.evaluate(() => { const b = document.getElementById('SearchBTN') || [...document.querySelectorAll('#cruises button')].find(x => /Buscar/i.test(x.innerText)); if (b) b.click(); return !!b; }).catch(() => false)]);
