@@ -1,5 +1,6 @@
 # Telegram: define tg "mensaje". El número de chat sale del secreto TELEGRAM_CHAT_ID; si no está, de datos/tg.enc (cifrado con TA_LLAVE);
 # (el bot no conversa: solo envía avisos; el «hola» de Francisco sirve para detectar su chat)
+# (renovar sesión: datos/estado.json debe quedar CERRADA para que el turno tome TA_SESSION)
 # si tampoco, se toma del último mensaje que Francisco le escribió al bot (getUpdates) y se guarda cifrado para las próximas veces.
 TG_CHAT="${TG_CHAT:-}"
 if [ -z "$TG_CHAT" ] && [ -f datos/tg.enc ] && [ -n "$TA_LLAVE" ]; then TG_CHAT=$(openssl enc -d -aes-256-cbc -pbkdf2 -in datos/tg.enc -pass env:TA_LLAVE 2>/dev/null); fi
