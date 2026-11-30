@@ -84,15 +84,17 @@ function subir(msg) {
         await pg.waitForURL(/checkout\.aspx/i, { timeout: 120000 });
       }
       marca('checkout');
-      let r = null;
+      let r = null, prev = null, iguales = 0;
       for (let k = 0; k < 45; k++) {
         await dormir(2000);
         r = await pg.evaluate(c2 => { if (!window.taComp) eval(c2); return taComp.leer(); }, COMP).catch(() => null);
         if (r && r.gran && r.secciones.length && !r.cargando) break;
+        // navieras sin complementos (Royal, Norwegian, Celebrity…): total estable 3 lecturas seguidas = listo
+        if (r && r.gran && !r.cargando) { iguales = prev === r.gran ? iguales + 1 : 0; prev = r.gran; if (iguales >= 3) break; }
       }
       marca('leido');
       if (!r || !r.gran) return fin({ error: 'SIN_TOTAL' });
-      return fin({ tarifa: e.nombre, totTA: e.totTA, cabina: cab, gran: r.gran, precio: r.precio, secciones: r.secciones });
+      return fin({ tarifa: e.nombre, totTA: e.totTA, cabina: cab, gran: r.gran, precio: r.precio, pagos: r.pagos, secciones: r.secciones });
     } catch (x) { return fin({ error: 'COMPLEMENTOS ' + x.message.slice(0, 80) }); }
     finally { await pg.close().catch(() => {}); }
   }
