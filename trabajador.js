@@ -11,6 +11,9 @@ const LIB = fs.readFileSync(path.join(__dirname, 'lib', 'ta_cabinas.js'), 'utf8'
 const COMP = fs.readFileSync(path.join(__dirname, 'lib', 'ta_complementos.js'), 'utf8');
 const sh = c => { try { return execSync(c, { stdio: ['ignore', 'pipe', 'pipe'] }).toString(); } catch (e) { return 'ERROR ' + (e.stderr || e.message).toString().slice(0, 200); } };
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
+// si se publica código nuevo del trabajador, este turno termina ordenado y el siguiente arranca con el código nuevo
+const huella = () => ['trabajador.js', 'lib/ta_cabinas.js', 'lib/ta_complementos.js'].map(f => { try { return crypto.createHash('md5').update(fs.readFileSync(path.join(__dirname, f))).digest('hex'); } catch { return ''; } }).join('');
+const HUELLA = huella();
 const dormir = ms => new Promise(r => setTimeout(r, ms));
 
 function cifrar(txt) {   // formato OpenSSL «Salted__» + pbkdf2-sha256 10000 iteraciones
@@ -62,27 +65,32 @@ function subir(msg) {
   // complementos y total final: categoría cod, tarifa ti → camarote Garantía → página de verificación (sin pasajeros, sin reservar)
   async function complementos(pid, a, cod, ti) {
     const t0 = Date.now(), pg = await ctx.newPage(); pg.on('dialog', d => d.dismiss().catch(() => {}));
-    const fin = x => Object.assign({ pid, adultos: a, cod, ti, ms: Date.now() - t0, fecha: new Date().toISOString() }, x);
+    // para leer precios no hacen falta imágenes, videos ni fuentes: se bloquean y las páginas cargan mucho más rápido
+    await pg.route('**/*', r => ['image', 'media', 'font'].includes(r.request().resourceType()) ? r.abort() : r.continue());
+    const et = {}, marca = n => { et[n] = Math.round((Date.now() - t0) / 1000); };
+    const fin = x => Object.assign({ pid, adultos: a, cod, ti, ms: Date.now() - t0, etapas: et, fecha: new Date().toISOString() }, x);
     try {
       await pg.goto('https://cruise.traveladvantage.com' + (await c.evaluate(([p, n]) => taCabinas.urlDetalle(p, n), [pid, a])), { waitUntil: 'domcontentloaded', timeout: 90000 });
-      await pg.waitForURL(/category\.aspx/i, { timeout: 90000 }); await pg.waitForLoadState('load', { timeout: 90000 }).catch(() => {});
+      await pg.waitForURL(/category\.aspx/i, { timeout: 90000 }); await pg.waitForLoadState('load', { timeout: 90000 }).catch(() => {}); marca('categorias');
       if (/customer\/login/i.test(pg.url())) return fin({ error: 'SESION' });
       await pg.evaluate(COMP);
       const e = await pg.evaluate(([k, i]) => taComp.elegir(k, i), [cod, ti]).catch(x => ({ error: 'ELEGIR ' + x.message.slice(0, 60) }));
       if (e.error) return fin(e);
-      await pg.waitForURL(/cabin\.aspx|checkout\.aspx/i, { timeout: 90000 });
+      await pg.waitForURL(/cabin\.aspx|checkout\.aspx/i, { timeout: 90000 }); marca('elegida');
       let cab = '';
       if (/cabin\.aspx/i.test(pg.url())) {
         await pg.waitForLoadState('load', { timeout: 90000 }).catch(() => {}); await pg.evaluate(COMP);
         const r = await pg.evaluate(() => taComp.cabina()); if (r.error) return fin(r); cab = r.cabina;
         await pg.waitForURL(/checkout\.aspx/i, { timeout: 120000 });
       }
+      marca('checkout');
       let r = null;
       for (let k = 0; k < 45; k++) {
         await dormir(2000);
         r = await pg.evaluate(c2 => { if (!window.taComp) eval(c2); return taComp.leer(); }, COMP).catch(() => null);
         if (r && r.gran && r.secciones.length && !r.cargando) break;
       }
+      marca('leido');
       if (!r || !r.gran) return fin({ error: 'SIN_TOTAL' });
       return fin({ tarifa: e.nombre, totTA: e.totTA, cabina: cab, gran: r.gran, precio: r.precio, secciones: r.secciones });
     } catch (x) { return fin({ error: 'COMPLEMENTOS ' + x.message.slice(0, 80) }); }
@@ -96,6 +104,7 @@ function subir(msg) {
 
   while (Date.now() < FIN - 4 * 60e3) {
     sh('git pull --rebase -q -X ours');
+    if (huella() !== HUELLA) { log('código nuevo publicado: cierro el turno para que arranque el siguiente'); break; }
     const ped = fs.readdirSync('cola').filter(f => /^\d{4,9}-[1-8](-x[A-Za-z0-9]{1,8}-\d{1,2})?\.json$/.test(f));
     if (ped.length) {
       for (const f of ped.slice(0, 6)) {
