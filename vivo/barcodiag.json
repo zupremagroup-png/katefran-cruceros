@@ -1,159 +1,222 @@
 {
- "fecha": "2026-11-30T05:47:42.806Z",
- "boton": {
-  "x": 326.5,
-  "y": 475.265625,
-  "tag": "BUTTON",
-  "cls": "btn btn-outline-primary btn-icon mr-1"
+ "fecha": "2026-11-30T06:20:58.700Z",
+ "v": 2,
+ "tarjetas": [
+  {
+   "k": 0,
+   "tx": " FECHA AFUERA BALCÓN SUITE 1 de oct. de 2027 $7,230.31 $8,673.32 $10,599.97 RESERVAR"
+  },
+  {
+   "k": 1,
+   "tx": " FECHA AFUERA BALCÓN SUITE 2 de jun. de 2028 $5,955.67 $7,399.81 $9,325.33 RESERVAR"
+  },
+  {
+   "k": 2,
+   "tx": " FECHA AFUERA BALCÓN SUITE 16 de ene. de 2027 $8,058.60 $9,501.61 $10,561.55 RESERVAR"
+  }
+ ],
+ "elegido": {
+  "k": 0,
+  "tx": " FECHA AFUERA BALCÓN SUITE 1 de oct. de 2027 $7,230.31 $8,673.32 $10,599.97 RESERVAR"
  },
- "info": true,
+ "info_clic": true,
  "informacion": {
-  "titulo": "× BARCO: AMACLEO Compartir Itinerario Otras fechas de navegación Información del",
-  "clases": "modal fade show",
-  "pestanas": [
-   "×",
-   "Compartir",
-   "Itinerario",
-   "Otras fechas de navegación",
+  "titulo": "SHIP HIGHLIGHTS",
+  "activas": [
    "Información del crucero",
-   "Información de navegación",
-   "Políticas",
-   "Compartir itinerario",
-   "Luxor",
-   "Luxor",
-   "Edfu",
-   "Aswan",
-   "Aswan",
-   "Kom Ombo",
-   "Luxor",
-   "Qena",
-   "Luxor"
+   "Información del crucero",
+   "Información del barco",
+   "Información del barco"
   ],
-  "titulos": [],
+  "titulos": [
+   "SHIP HIGHLIGHTS",
+   "Dining",
+   "Wellness"
+  ],
   "items": [
-   "Otras fechas de navegación",
-   "Información del crucero",
-   "Información de navegación",
-   "Día 1: Luxor vie. 1 de oct. de 2027 | Salir",
-   "Día 2: Luxor sáb. 2 de oct. de 2027",
-   "Día 3: Edfu dom. 3 de oct. de 2027",
-   "Día 4: Aswan lun. 4 de oct. de 2027",
-   "Día 5: Aswan mar. 5 de oct. de 2027",
-   "Día 5: Kom Ombo mar. 5 de oct. de 2027",
-   "Día 6: Luxor mié. 6 de oct. de 2027",
-   "Día 7: Qena jue. 7 de oct. de 2027",
-   "Día 8: Luxor vie. 8 de oct. de 2027"
+   "Accommodates 82 guests",
+   "Enjoy an exclusive multi-course dining experience at The Chef's Table",
+   "Stay active in the ship's well-equipped fitness room",
+   "Rejuvenate with relaxing treatments in two massage treatment rooms",
+   "Relax by the Sun Deck swimming pool and bar while taking in views of the Nile",
+   "Dining Enjoy an intimate, multi-course dinner where culinary artistry shines at The Chef’s Table. +Más",
+   "Wellness Stay active onboard with a well-equipped fitness center designed for your wellness and relaxation. +Más"
   ],
   "imgs": [
-   "https://contents.odysol.com//content/images/cruise/8138/logo_190.png",
-   "https://contents.odysol.com//content/images/Itineraries/LXR_EDFU_ASW_OMBO_LXR_QENA_LXR.jpg"
+   "https://contents.odysol.com//content/images/cruise/8138/15664/ship_520.jpg",
+   "https://contents.odysol.com//content/images/Cruise/8138/15664/Gallery/Chef's_Table.jpg",
+   "https://contents.odysol.com//content/images/Cruise/8138/15664/Gallery/Fitness_Room.jpg"
   ],
+  "fondos": [],
   "videos": [],
-  "texto": "× BARCO: AMACLEO Compartir Itinerario Otras fechas de navegación Información del crucero Políticas Compartir itinerario Día 1: Luxor vie. 1 de oct. de 2027 | Salir Día 2: Luxor sáb. 2 de oct. de 2027 Día 3: Edfu dom. 3 de oct. de 2027 Día 4: Aswan lun. 4 de oct. de 2027 Día 5: Aswan mar. 5 de oct. de 2027 Día 5: Kom Ombo mar. 5 de oct. de 2027 Día 6: Luxor mié. 6 de oct. de 2027 Día 7: Qena jue. 7 de oct. de 2027 Día 8: Luxor vie. 8 de oct. de 2027"
+  "texto": "SHIP HIGHLIGHTS Accommodates 82 guests Enjoy an exclusive multi-course dining experience at The Chef's Table Stay active in the ship's well-equipped fitness room Rejuvenate with relaxing treatments in two massage treatment rooms Relax by the Sun Deck swimming pool and bar while taking in views of the Nile Floating the Nile, AmaCleo hosts just 82 guests in upscale comfort and locally-inspired décor. On this unique trip, enjoy expert commentary from an onboard Egyptologist and exclusive excursions for a trip like no other. Dining Enjoy an intimate, multi-course dinner where culinary artistry shines at The Chef’s Table. +Más Wellness Stay active onboard with a well-equipped fitness center designed for your wellness and relaxation. +Más Nota: Los detalles, los datos del envío, las políticas, las imágenes y las descripciones se recopilan solo a título informativo y están sujetos a cambios sin previo aviso. Las imágenes y las descripciones que se muestran están sujetas a cambios en cualquier momento sin previo aviso. Los detalles reales, el diseño y la configuración pueden variar.",
+  "html": "<!----><div class=\"pt-2\"><ship-info><div class=\"level2-tab-content current\"><div class=\"cruiseline-content mb-3 row\"><div id=\"cruiseline-video-holder\" class=\"col-sm-12 col-md-6 col-lg-5 ship-info-image-video\"><div class=\"embed-responsive embed-responsive-4by3\"><img imglazyload=\"\" class=\"embed-responsive-item\" alt=\"Ship image\" src=\"https://contents.odysol.com//content/images/cruise/8138/15664/ship_520.jpg\"><!----><!----><!----><!----><!----></div><!----></div><div class=\"col-sm-12 col-md-6 col-lg-7 ship-info-highlights\"><div class=\"cruiseline-content-right cruise-highlights\"><h2 class=\"d-flex flex-nowrap justify-content-between\"><span><em aria-hidden=\"true\" class=\"odi odi-star-circle text-red\"></em><span class=\"sub-title pl-1\">Ship Highlights</span></span><!----><!----></h2><ul class=\"slides system-tag\"><li class=\"removable-parent-system-tag\"><em aria-hidden=\"true\" class=\"odi odi-diamond-shape text-red\"></em><span>Accommodates 82 guests</span></li><li class=\"removable-parent-system-tag\"><em aria-hidden=\"true\" class=\"odi odi-diamond-shape text-red\"></em><span>Enjoy an exclusive multi-course dining experience at The Chef's Table</span></li><li class=\"removable-parent-system-tag\"><em aria-hidden=\"true\" class=\"odi odi-diamond-shape text-red\"></em><span>Stay active in the ship's well-equipped fitness room</span></li><li class=\"removable-parent-system-tag\"><em aria-hidden=\"true\" class=\"odi odi-diamond-shape text-red\"></em><span>Rejuvenate with relaxing treatments in two massage treatment rooms</span></li><li class=\"removable-parent-system-tag\"><em aria-hidden=\"true\" class=\"odi odi-diamond-shape text-red\"></em><span>Relax by the Sun Deck swimming pool and bar while taking in views of the Nile</span></li><!----></ul></div><!----></div></div><div class=\"cruiseline-content mb-3 system-tag ship-info-description\"><div>Floating the Nile, AmaCleo hosts just 82 guests in upscale comfort and locally-inspired décor. On this unique trip, enjoy expert commentary from an onboard Egyptologist and exclusive excursions for a trip like no other.</div></div><div class=\"cruise-features ship-info-activities\"><ul class=\"row\"><li class=\"col-12 col-md-6 col-lg-4\"><div class=\"cruise-feature-item\"><div class=\"cruise-feature-heading\"><h2 class=\"d-flex\"><span class=\"flex-grow-1\">Dining</span><!----></h2></div><div class=\"cruise-feature-image\"><img imglazyload=\"\" alt=\"Dining\" src=\"https://contents.odysol.com//content/images/Cruise/8138/15664/Gallery/Chef's_Table.jpg\"><!----><!----></div><div"
  },
- "galeria_clic": false,
+ "galeria_clic": true,
  "galeria": {
-  "imgs": [
-   "https://contents.odysol.com//content/images/cruise/8138/logo_190.png",
-   "https://contents.odysol.com//content/images/Itineraries/LXR_EDFU_ASW_OMBO_LXR_QENA_LXR.jpg"
-  ],
-  "videos": [],
-  "titulos": [],
-  "items": [
-   "Otras fechas de navegación",
+  "titulo": "Ship Highlights",
+  "activas": [
    "Información del crucero",
-   "Información de navegación",
-   "Día 1: Luxor vie. 1 de oct. de 2027 | Salir",
-   "Día 2: Luxor sáb. 2 de oct. de 2027",
-   "Día 3: Edfu dom. 3 de oct. de 2027",
-   "Día 4: Aswan lun. 4 de oct. de 2027",
-   "Día 5: Aswan mar. 5 de oct. de 2027",
-   "Día 5: Kom Ombo mar. 5 de oct. de 2027",
-   "Día 6: Luxor mié. 6 de oct. de 2027",
-   "Día 7: Qena jue. 7 de oct. de 2027",
-   "Día 8: Luxor vie. 8 de oct. de 2027"
+   "Información del crucero",
+   "Galería",
+   "Galería"
   ],
-  "texto": "× BARCO: AMACLEO Compartir Itinerario Otras fechas de navegación Información del crucero Políticas Compartir itinerario Día 1: Luxor vie. 1 de oct. de 2027 | Salir Día 2: Luxor sáb. 2 de oct. de 2027 Día 3: Edfu dom. 3 de oct. de 2027 Día 4: Aswan lun. 4 de oct. de 2027 Día 5: Aswan mar. 5 de oct. de 2027 Día 5: Kom Ombo mar. 5 de oct. de 2027 Día 6: Luxor mié. 6 de oct. de 2027 Día 7: Qena jue. 7 de oct. de 2027 Día 8: Luxor vie. 8 de oct. de 2027"
+  "titulos": [],
+  "items": [],
+  "imgs": [
+   "https://contents.odysol.com//content/Images/Cruise/8138/15664/Gallery/Fitness_Room.jpg",
+   "https://contents.odysol.com//content/Images/Cruise/8138/15664/Gallery/Chef's_Table.jpg",
+   "https://contents.odysol.com//content/Images/Cruise/8138/15664/Gallery/Fitness_Room.jpg",
+   "https://contents.odysol.com//content/Images/Cruise/8138/15664/Gallery/Chef's_Table.jpg",
+   "https://contents.odysol.com//content/Images/Cruise/8138/15664/Gallery/Fitness_Room.jpg",
+   "https://contents.odysol.com//content/Images/Cruise/8138/15664/Gallery/Chef's_Table.jpg",
+   "https://contents.odysol.com//content/Images/Cruise/8138/15664/Gallery/Fitness_Room.jpg"
+  ],
+  "fondos": [],
+  "videos": [],
+  "texto": "Previous Fitness Room Chef's Table Fitness Room Chef's Table Fitness Room Next Nota: Los detalles, los datos del envío, las políticas, las imágenes y las descripciones se recopilan solo a título informativo y están sujetos a cambios sin previo aviso. Las imágenes y las descripciones que se muestran están sujetas a cambios en cualquier momento sin previo aviso. Los detalles reales, el diseño y la configuración pueden variar.",
+  "html": "<!----><div class=\"pt-2\"><image-gallery><div class=\"row\"><slider class=\"col-12 col-lg-8 image-gallery image-slider slick-initialized slick-slider\" id=\"imageGallery\"><button class=\"slick-prev slick-arrow\" aria-label=\"Previous\" type=\"button\" style=\"\">Previous</button><div class=\"slick-list draggable\"><div class=\"slick-track\" style=\"opacity: 1; width: 3475px; transform: translate3d(-695px, 0px, 0px);\"><div class=\"slide-item slick-slide slick-cloned\" data-slick-index=\"-1\" id=\"\" aria-hidden=\"true\" style=\"width: 695px;\" tabindex=\"-1\"><!----><img class=\"w-100\" src=\"https://contents.odysol.com//content/Images/Cruise/8138/15664/Gallery\\Fitness_Room.jpg\" alt=\"Fitness Room\"><div class=\"slide-caption\"><span>Fitness Room</span></div></div><div class=\"slide-item slick-slide slick-current slick-active\" data-slick-index=\"0\" aria-hidden=\"false\" style=\"width: 695px;\" tabindex=\"0\"><!----><img class=\"w-100\" src=\"https://contents.odysol.com//content/Images/Cruise/8138/15664/Gallery\\Chef's_Table.jpg\" alt=\"Chef's Table\"><div class=\"slide-caption\"><span>Chef's Table</span></div></div><div class=\"slide-item slick-slide\" data-slick-index=\"1\" aria-hidden=\"true\" style=\"width: 695px;\" tabindex=\"-1\"><!----><img class=\"w-100\" src=\"https://contents.odysol.com//content/Images/Cruise/8138/15664/Gallery\\Fitness_Room.jpg\" alt=\"Fitness Room\"><div class=\"slide-caption\"><span>Fitness Room</span></div></div><div class=\"slide-item slick-slide slick-cloned\" data-slick-index=\"2\" id=\"\" aria-hidden=\"true\" style=\"width: 695px;\" tabindex=\"-1\"><!----><img class=\"w-100\" src=\"https://contents.odysol.com//content/Images/Cruise/8138/15664/Gallery\\Chef's_Table.jpg\" alt=\"Chef's Table\"><div class=\"slide-caption\"><span>Chef's Table</span></div></div><div class=\"slide-item slick-slide slick-cloned\" data-slick-index=\"3\" id=\"\" aria-hidden=\"true\" style=\"width: 695px;\" tabindex=\"-1\"><!----><img class=\"w-100\" src=\"https://contents.odysol.com//content/Images/Cruise/8138/15664/Gallery\\Fitness_Room.jpg\" alt=\"Fitness Room\"><div class=\"slide-caption\"><span>Fitness Room</span></div></div></div></div><!----><button class=\"slick-next slick-arrow\" aria-label=\"Next\" type=\"button\" style=\"\">Next</button></slider><slider class=\"col-12 col-lg-4 image-carousel slick-initialized slick-slider\" id=\"imageGalleryCarousel\"><div class=\"slick-list\"><div class=\"slick-track\" style=\"opacity: 1; width: 712px; transform: translate3d(0px, 0px, 0px);\"><div class=\"slick-slide slick-current slick-active\" data-slick-index=\"0\" aria-hidden=\"false\" sty"
  },
- "camarotes_clic": false,
+ "camarotes_clic": true,
  "camarotes": {
-  "imgs": [
-   "https://contents.odysol.com//content/images/cruise/8138/logo_190.png",
-   "https://contents.odysol.com//content/images/Itineraries/LXR_EDFU_ASW_OMBO_LXR_QENA_LXR.jpg"
-  ],
-  "videos": [],
-  "titulos": [],
-  "items": [
-   "Otras fechas de navegación",
+  "titulo": "Ship Highlights",
+  "activas": [
    "Información del crucero",
-   "Información de navegación",
-   "Día 1: Luxor vie. 1 de oct. de 2027 | Salir",
-   "Día 2: Luxor sáb. 2 de oct. de 2027",
-   "Día 3: Edfu dom. 3 de oct. de 2027",
-   "Día 4: Aswan lun. 4 de oct. de 2027",
-   "Día 5: Aswan mar. 5 de oct. de 2027",
-   "Día 5: Kom Ombo mar. 5 de oct. de 2027",
-   "Día 6: Luxor mié. 6 de oct. de 2027",
-   "Día 7: Qena jue. 7 de oct. de 2027",
-   "Día 8: Luxor vie. 8 de oct. de 2027"
+   "Información del crucero",
+   "Camarotes",
+   "Camarotes",
+   "Suite",
+   "Suite"
   ],
-  "texto": "× BARCO: AMACLEO Compartir Itinerario Otras fechas de navegación Información del crucero Políticas Compartir itinerario Día 1: Luxor vie. 1 de oct. de 2027 | Salir Día 2: Luxor sáb. 2 de oct. de 2027 Día 3: Edfu dom. 3 de oct. de 2027 Día 4: Aswan lun. 4 de oct. de 2027 Día 5: Aswan mar. 5 de oct. de 2027 Día 5: Kom Ombo mar. 5 de oct. de 2027 Día 6: Luxor mié. 6 de oct. de 2027 Día 7: Qena jue. 7 de oct. de 2027 Día 8: Luxor vie. 8 de oct. de 2027"
+  "titulos": [],
+  "items": [],
+  "imgs": [
+   "https://contents.odysol.com//content/images/Cruise/8138/15664/Cat/Suite_Grand_sm_300.jpg",
+   "https://contents.odysol.com//content/images/Cruise/8138/15664/Cat/Suite_Owners_sm_300.jpg",
+   "https://contents.odysol.com//content/images/Cruise/8138/15664/Cat/Suite_Grand_sm_300.jpg"
+  ],
+  "fondos": [],
+  "videos": [],
+  "texto": "GS Grand Suite Ver más Size: 430 sq. ft. cubiertas: Jasmine Deck OS Owner's Suite Ver más Size: 525 sq. ft. cubiertas: Lily Deck LS Luxury Suite Ver más Size: 430 sq. ft. cubiertas: Lily Deck",
+  "html": "<div class=\"ship-category-cabin p-3 flex-row card\"><div class=\"image-slider position-relative ship-category-cabin-thumb dummy-img d-inline-block\"><!----><a><img imglazyload=\"\" class=\"cursor-zoom-in\" alt=\"Camarotes\" src=\"https://contents.odysol.com//content/images/Cruise/8138/15664/Cat/Suite_Grand_sm_300.jpg\"><!----><!----><!----></a></div><!----><div class=\"ship-category-cabin-details\"><div class=\"ship-category-title justify-content-between d-flex align-items-center flex-wrap\"><div class=\"d-flex align-items-center\"><span class=\"category-cabin\" style=\"color: white; background-color: rgb(141, 112, 203);\"><span>GS</span></span><span class=\"system-tag\">Grand Suite</span></div><!----></div><div class=\"ship-category-cabin-description tab-ship-staterooms\"><div class=\"system-tag text-grey ships-view-more-content\"><button type=\"button\" class=\"read-more text-primary\">Ver más <i aria-hidden=\"true\" class=\"odi fs20 odi-expand-more\"></i></button><!----><div><span data-ody-id=\"categoryContentDescp\">Size: 430 sq. ft.</span></div><!----></div><div class=\"mt-2 category-deck-info\"><strong>cubiertas:</strong> Jasmine Deck </div><!----></div></div></div><!----><!----><div class=\"ship-category-cabin p-3 flex-row card\"><div class=\"image-slider position-relative ship-category-cabin-thumb dummy-img d-inline-block\"><!----><a><img imglazyload=\"\" class=\"cursor-zoom-in\" alt=\"Camarotes\" src=\"https://contents.odysol.com//content/images/Cruise/8138/15664/Cat/Suite_Owners_sm_300.jpg\"><!----><!----><!----></a></div><!----><div class=\"ship-category-cabin-details\"><div class=\"ship-category-title justify-content-between d-flex align-items-center flex-wrap\"><div class=\"d-flex align-items-center\"><span class=\"category-cabin\" style=\"color: black; background-color: rgb(225, 214, 252);\"><span>OS</span></span><span class=\"system-tag\">Owner's Suite</span></div><!----></div><div class=\"ship-category-cabin-description tab-ship-staterooms\"><div class=\"system-tag text-grey ships-view-more-content\"><button type=\"button\" class=\"read-more text-primary\">Ver más <i aria-hidden=\"true\" class=\"odi fs20 odi-expand-more\"></i></button><!----><div><span data-ody-id=\"categoryContentDescp\">Size: 525 sq. ft.</span></div><!----></div><div class=\"mt-2 category-deck-info\"><strong>cubiertas:</strong> Lily Deck </div><!----></div></div></div><!----><!----><div class=\"ship-category-cabin p-3 flex-row card\"><div class=\"image-slider position-relative ship-category-cabin-thumb dummy-img d-inline-block\"><!----><a><img imglazylo"
  },
- "datos_clic": false,
+ "datos_clic": true,
  "datos": {
-  "imgs": [
-   "https://contents.odysol.com//content/images/cruise/8138/logo_190.png",
-   "https://contents.odysol.com//content/images/Itineraries/LXR_EDFU_ASW_OMBO_LXR_QENA_LXR.jpg"
+  "titulo": "Ship Highlights",
+  "activas": [
+   "Información del crucero",
+   "Información del crucero",
+   "Datos del barco",
+   "Datos del barco",
+   "Suite",
+   "Suite"
   ],
-  "videos": [],
   "titulos": [],
   "items": [
-   "Otras fechas de navegación",
-   "Información del crucero",
-   "Información de navegación",
-   "Día 1: Luxor vie. 1 de oct. de 2027 | Salir",
-   "Día 2: Luxor sáb. 2 de oct. de 2027",
-   "Día 3: Edfu dom. 3 de oct. de 2027",
-   "Día 4: Aswan lun. 4 de oct. de 2027",
-   "Día 5: Aswan mar. 5 de oct. de 2027",
-   "Día 5: Kom Ombo mar. 5 de oct. de 2027",
-   "Día 6: Luxor mié. 6 de oct. de 2027",
-   "Día 7: Qena jue. 7 de oct. de 2027",
-   "Día 8: Luxor vie. 8 de oct. de 2027"
+   "Maiden Voyage: September, 2027",
+   "Ship Length: 236 ft (71.9 m)",
+   "Number of Decks: 5",
+   "Passenger Capacity: 82",
+   "Number of Crew: 65",
+   "Number of Staterooms: 28",
+   "Number of Suites: 13",
+   "Dining / Restaurants: 2",
+   "Bars / Lounges: 1",
+   "Swimming Pools: Yes",
+   "Elevator / Lift: 1",
+   "Fitness Center: Yes",
+   "Wi - Fi: Yes"
   ],
-  "texto": "× BARCO: AMACLEO Compartir Itinerario Otras fechas de navegación Información del crucero Políticas Compartir itinerario Día 1: Luxor vie. 1 de oct. de 2027 | Salir Día 2: Luxor sáb. 2 de oct. de 2027 Día 3: Edfu dom. 3 de oct. de 2027 Día 4: Aswan lun. 4 de oct. de 2027 Día 5: Aswan mar. 5 de oct. de 2027 Día 5: Kom Ombo mar. 5 de oct. de 2027 Día 6: Luxor mié. 6 de oct. de 2027 Día 7: Qena jue. 7 de oct. de 2027 Día 8: Luxor vie. 8 de oct. de 2027"
+  "imgs": [],
+  "fondos": [],
+  "videos": [],
+  "texto": "Maiden Voyage: September, 2027 Ship Length: 236 ft (71.9 m) Number of Decks: 5 Passenger Capacity: 82 Number of Crew: 65 Number of Staterooms: 28 Number of Suites: 13 Dining / Restaurants: 2 Bars / Lounges: 1 Swimming Pools: Yes Elevator / Lift: 1 Fitness Center: Yes Wi - Fi: Yes Nota: Los detalles, los datos del envío, las políticas, las imágenes y las descripciones se recopilan solo a título informativo y están sujetos a cambios sin previo aviso. Las imágenes y las descripciones que se muestran están sujetas a cambios en cualquier momento sin previo aviso. Los detalles reales, el diseño y la configuración pueden variar.",
+  "html": "<!----><div class=\"pt-2\"><ship-facts class=\"d-block\"><ul class=\"facts\"><li><div class=\"facts-wrap\"><i aria-hidden=\"true\" class=\"odi odi-maiden-voyage\"></i><!----><label><strong>Maiden Voyage:&nbsp;</strong></label><span>September, 2027</span></div></li><li><div class=\"facts-wrap\"><i aria-hidden=\"true\" class=\"odi odi-ship-length\"></i><!----><label><strong>Ship Length:&nbsp;</strong></label><span>236 ft (71.9 m)</span></div></li><li><div class=\"facts-wrap\"><i aria-hidden=\"true\" class=\"odi odi-no-of-passenger-decks\"></i><!----><label><strong>Number of Decks:&nbsp;</strong></label><span>5</span></div></li><li><div class=\"facts-wrap\"><i aria-hidden=\"true\" class=\"odi odi-passenger-capicity\"></i><!----><label><strong>Passenger Capacity:&nbsp;</strong></label><span>82</span></div></li><li><div class=\"facts-wrap\"><i aria-hidden=\"true\" class=\"odi odi-number-of-crew\"></i><!----><label><strong>Number of Crew:&nbsp;</strong></label><span>65</span></div></li><li><div class=\"facts-wrap\"><i aria-hidden=\"true\" class=\"odi odi-stateroom\"></i><!----><label><strong>Number of Staterooms:&nbsp;</strong></label><span>28</span></div></li><li><div class=\"facts-wrap\"><i aria-hidden=\"true\" class=\"odi odi-suite\"></i><!----><label><strong>Number of Suites:&nbsp;</strong></label><span>13</span></div></li><li><div class=\"facts-wrap\"><i aria-hidden=\"true\" class=\"odi odi-no-of-restaurant\"></i><!----><label><strong>Dining / Restaurants:&nbsp;</strong></label><span>2</span></div></li><li><div class=\"facts-wrap\"><i aria-hidden=\"true\" class=\"odi odi-bar\"></i><!----><label><strong>Bars / Lounges:&nbsp;</strong></label><span>1</span></div></li><li><div class=\"facts-wrap\"><i aria-hidden=\"true\" class=\"odi odi-number-of-pulls\"></i><!----><label><strong>Swimming Pools:&nbsp;</strong></label><span>Yes</span></div></li><li><div class=\"facts-wrap\"><i aria-hidden=\"true\" class=\"odi odi-number-of-elevators\"></i><!----><label><strong>Elevator / Lift:&nbsp;</strong></label><span>1</span></div></li><li><div class=\"facts-wrap\"><i aria-hidden=\"true\" class=\"odi odi-fitness-gym\"></i><!----><label><strong>Fitness Center:&nbsp;</strong></label><span>Yes</span></div></li><li><div class=\"facts-wrap\"><i aria-hidden=\"true\" class=\"odi odi-wifi\"></i><!----><label><strong>Wi - Fi:&nbsp;</strong></label><span>Yes</span></div></li><!----></ul><div class=\"disclaimer mt-2\">Nota: Los detalles, los datos del envío, las políticas, las imágenes y las descripciones se recopilan solo a título informativo y están sujetos a cambios "
  },
- "planos_clic": false,
+ "planos_clic": true,
  "planos": {
-  "imgs": [
-   "https://contents.odysol.com//content/images/cruise/8138/logo_190.png",
-   "https://contents.odysol.com//content/images/Itineraries/LXR_EDFU_ASW_OMBO_LXR_QENA_LXR.jpg"
-  ],
-  "videos": [],
-  "titulos": [],
-  "items": [
-   "Otras fechas de navegación",
+  "titulo": "Ship Highlights",
+  "activas": [
    "Información del crucero",
-   "Información de navegación",
-   "Día 1: Luxor vie. 1 de oct. de 2027 | Salir",
-   "Día 2: Luxor sáb. 2 de oct. de 2027",
-   "Día 3: Edfu dom. 3 de oct. de 2027",
-   "Día 4: Aswan lun. 4 de oct. de 2027",
-   "Día 5: Aswan mar. 5 de oct. de 2027",
-   "Día 5: Kom Ombo mar. 5 de oct. de 2027",
-   "Día 6: Luxor mié. 6 de oct. de 2027",
-   "Día 7: Qena jue. 7 de oct. de 2027",
-   "Día 8: Luxor vie. 8 de oct. de 2027"
+   "Información del crucero",
+   "Planos de cubierta",
+   "Planos de cubierta",
+   "Suite",
+   "Suite"
   ],
-  "texto": "× BARCO: AMACLEO Compartir Itinerario Otras fechas de navegación Información del crucero Políticas Compartir itinerario Día 1: Luxor vie. 1 de oct. de 2027 | Salir Día 2: Luxor sáb. 2 de oct. de 2027 Día 3: Edfu dom. 3 de oct. de 2027 Día 4: Aswan lun. 4 de oct. de 2027 Día 5: Aswan mar. 5 de oct. de 2027 Día 5: Kom Ombo mar. 5 de oct. de 2027 Día 6: Luxor mié. 6 de oct. de 2027 Día 7: Qena jue. 7 de oct. de 2027 Día 8: Luxor vie. 8 de oct. de 2027"
+  "titulos": [],
+  "items": [],
+  "imgs": [
+   "https://contents.odysol.com//content/images/Cruise/8138/15664/Cat/Suite_Grand_sm_300.jpg",
+   "https://contents.odysol.com//content/images/Cruise/8138/15664/Cat/Suite_Owners_sm_300.jpg",
+   "https://contents.odysol.com//content/images/Cruise/8138/15664/Cat/Suite_Grand_sm_300.jpg"
+  ],
+  "fondos": [],
+  "videos": [],
+  "texto": "GSGrand SuiteVer más Size: 430 sq. ft.cubiertas: Jasmine Deck OSOwner's SuiteVer más Size: 525 sq. ft.cubiertas: Lily Deck LSLuxury SuiteVer más Size: 430 sq. ft.cubiertas: Lily Deck",
+  "html": "<div class=\"ship-category-cabin p-3 flex-row card\"><div class=\"image-slider position-relative ship-category-cabin-thumb dummy-img d-inline-block\"><!----><a><img imglazyload=\"\" class=\"cursor-zoom-in\" alt=\"Camarotes\" src=\"https://contents.odysol.com//content/images/Cruise/8138/15664/Cat/Suite_Grand_sm_300.jpg\"><!----><!----><!----></a></div><!----><div class=\"ship-category-cabin-details\"><div class=\"ship-category-title justify-content-between d-flex align-items-center flex-wrap\"><div class=\"d-flex align-items-center\"><span class=\"category-cabin\" style=\"color: white; background-color: rgb(141, 112, 203);\"><span>GS</span></span><span class=\"system-tag\">Grand Suite</span></div><!----></div><div class=\"ship-category-cabin-description tab-ship-staterooms\"><div class=\"system-tag text-grey ships-view-more-content\"><button type=\"button\" class=\"read-more text-primary\">Ver más <i aria-hidden=\"true\" class=\"odi fs20 odi-expand-more\"></i></button><!----><div><span data-ody-id=\"categoryContentDescp\">Size: 430 sq. ft.</span></div><!----></div><div class=\"mt-2 category-deck-info\"><strong>cubiertas:</strong> Jasmine Deck </div><!----></div></div></div><!----><!----><div class=\"ship-category-cabin p-3 flex-row card\"><div class=\"image-slider position-relative ship-category-cabin-thumb dummy-img d-inline-block\"><!----><a><img imglazyload=\"\" class=\"cursor-zoom-in\" alt=\"Camarotes\" src=\"https://contents.odysol.com//content/images/Cruise/8138/15664/Cat/Suite_Owners_sm_300.jpg\"><!----><!----><!----></a></div><!----><div class=\"ship-category-cabin-details\"><div class=\"ship-category-title justify-content-between d-flex align-items-center flex-wrap\"><div class=\"d-flex align-items-center\"><span class=\"category-cabin\" style=\"color: black; background-color: rgb(225, 214, 252);\"><span>OS</span></span><span class=\"system-tag\">Owner's Suite</span></div><!----></div><div class=\"ship-category-cabin-description tab-ship-staterooms\"><div class=\"system-tag text-grey ships-view-more-content\"><button type=\"button\" class=\"read-more text-primary\">Ver más <i aria-hidden=\"true\" class=\"odi fs20 odi-expand-more\"></i></button><!----><div><span data-ody-id=\"categoryContentDescp\">Size: 525 sq. ft.</span></div><!----></div><div class=\"mt-2 category-deck-info\"><strong>cubiertas:</strong> Lily Deck </div><!----></div></div></div><!----><!----><div class=\"ship-category-cabin p-3 flex-row card\"><div class=\"image-slider position-relative ship-category-cabin-thumb dummy-img d-inline-block\"><!----><a><img imglazylo"
  },
  "red": [
-  "200 https://cruise.traveladvantage.com/nitroapi/v2/cruise?&sortColumn=cruiselinePriority&sortOrder=asc&includeFacets=uniqueId&pageSize=9&fetchFacets=true&groupByItineraryId=true&applyExchangeRates=true&ig",
-  "200 https://contents.odysol.com//content/images/cruise/8138/15664/ship_520.jpg",
-  "200 https://cruise.traveladvantage.com/nitroapi/v2/ship/GetDetails/15664?requestSource=1",
-  "200 https://cruise.traveladvantage.com/nitroapi/v2/cruise/listsimiliar?packageId=1712933&packageTourId=-1&applyExchangeRates=true&ignoreCruiseTaxInclusivePref=true&requestSource=1",
-  "200 https://cruise.traveladvantage.com/nitroapi/v2/cruiseline/8138?requestSource=1",
-  "200 https://cruise.traveladvantage.com/nitroapi/v2/cruise/itinerary/694097?requestSource=1"
+  {
+   "s": 200,
+   "u": "https://cruise.traveladvantage.com/nitroapi/v2/cruise?&sortColumn=cruiselinePriority&sortOrder=asc&includeFacets=uniqueId&pageSize=9&fetchFacets=true&groupByItineraryId=true&applyExchangeRates=true&ig",
+   "cuerpo": ""
+  },
+  {
+   "s": 200,
+   "u": "https://contents.odysol.com//content/images/cruise/8138/15664/ship_520.jpg",
+   "cuerpo": ""
+  },
+  {
+   "s": 200,
+   "u": "https://cruise.traveladvantage.com/nitroapi/v2/cruise/listsimiliar?packageId=1712933&packageTourId=-1&applyExchangeRates=true&ignoreCruiseTaxInclusivePref=true&requestSource=1",
+   "cuerpo": ""
+  },
+  {
+   "s": 200,
+   "u": "https://cruise.traveladvantage.com/nitroapi/v2/ship/GetDetails/15664?requestSource=1",
+   "cuerpo": "0a8)\u0011-( 4?&zq7#/'ti'0.#zq8s3&zqrdltlga?;/=iys\u001b/9\b/45`ti/04%-*$4\u0013&zqw}x2*\",#36!iy`jrti >46=%7\u00184$7iy*x,9&&s``\u0019&\"\u00126'7ios)*797\u0015?1;9*!.+7%akx`ti/>4%\u001c.02(+(?*>4`bi\u0005=5#,\"-6z60.c\u001f3.=gc\u00107#\u001b'&>z*787\"z(-87qbpx,64)6+k*?z7(8 06'x(,<<-*?c04&x',2;.42n841(\"14>b<m&097,.x250vk\f?z60\"0q/,1:64z6*\"3}z'6!,(z' ;&#.b;$.<?,,*1(z$*$.q;,x$-35#*/c\u0014=;(?,=5%187q;,<k&)9.-8*'?b=3 $(11$-\"z$79c0z6*\"3q6+3.c?5b7?+4(lz6os3/9,&\"xx\u00030a!;60iysu!7%7446w\u0002.0='+d\u0000#/++.likq`drdltld\u000406.=9:\r\u0006\u00041?-4)1\u0007\u0019,>7l2;$sv`6*.4xxz\r*%4'+8\u001c\u00035-5e)!=`ti7(*'zqa\u00187#?.a}x+5*$4\u000e;(.akx\u00059'/4(;z6o*x29?+s``w(,?.'6?l\u00187#?.0~\u00190-\"04uzix{~kwn}w~\u001d#4'&##\u001e\u0004\b+4<e+\u0014\u001708.=e)!=`t"
+  },
+  {
+   "s": 200,
+   "u": "https://cruise.traveladvantage.com/nitroapi/v2/cruiseline/8138?requestSource=1",
+   "cuerpo": ""
+  },
+  {
+   "s": 200,
+   "u": "https://cruise.traveladvantage.com/nitroapi/v2/cruise/itinerary/694097?requestSource=1",
+   "cuerpo": ""
+  },
+  {
+   "s": 200,
+   "u": "https://contents.odysol.com//content/images/Cruise/8138/15664/Gallery/Fitness_Room.jpg",
+   "cuerpo": ""
+  },
+  {
+   "s": 200,
+   "u": "https://contents.odysol.com//content/images/Cruise/8138/15664/Gallery/Chef's_Table.jpg",
+   "cuerpo": ""
+  },
+  {
+   "s": 200,
+   "u": "https://contents.odysol.com//content/Images/Cruise/8138/15664/Gallery/Chef's_Table.jpg",
+   "cuerpo": ""
+  },
+  {
+   "s": 200,
+   "u": "https://contents.odysol.com//content/Images/Cruise/8138/15664/Gallery/Fitness_Room.jpg",
+   "cuerpo": ""
+  },
+  {
+   "s": 200,
+   "u": "https://contents.odysol.com//content/images/Cruise/8138/15664/Deck/Sun.jpg",
+   "cuerpo": ""
+  },
+  {
+   "s": 200,
+   "u": "https://contents.odysol.com//content/images/Cruise/8138/15664/Maindeck.png",
+   "cuerpo": ""
+  }
  ],
- "ms": 27962
+ "ms": 38411
 }
