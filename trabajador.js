@@ -44,10 +44,22 @@ function subir(msg) {
     const ok = /Puntos de Lealtad|Desconectarse/i.test(await p.evaluate(() => document.body.innerText));
     if (!ok) return false;
     if (c) { await c.close().catch(() => {}); c = null; }
-    await clic(p, 'li.nav-item', '^\\s*Cruceros\\s*$'); await p.waitForTimeout(2500);
+    // ventanas emergentes (avisos, promociones, cookies) que pueden tapar la pestaña «Cruceros»: se cierran antes de hacer clic
+    const cerrarEmergentes = async () => { await p.keyboard.press('Escape').catch(() => {}); await p.evaluate(() => {
+      for (const m of document.querySelectorAll('.modal.show,[role=dialog],.swal2-container,#onetrust-banner-sdk')) {
+        const b = [...m.querySelectorAll('button,a,.close,[aria-label]')].find(x => x.offsetParent && /^(×|x|cerrar|close|aceptar|accept|entendido|ok|continuar|no,? gracias|ahora no|m[aá]s tarde)$/i.test((x.innerText || x.getAttribute('aria-label') || '').trim()));
+        if (b) b.click();
+      } }).catch(() => {}); await p.waitForTimeout(800); };
+    await cerrarEmergentes();
+    const liOk = await clic(p, 'li.nav-item', '^\\s*Cruceros\\s*$'); await p.waitForTimeout(2500); await cerrarEmergentes();
+    const btnOk = await p.evaluate(() => [...document.querySelectorAll('button')].some(x => /Buscar Cruceros/i.test(x.innerText) && x.offsetParent)).catch(() => false);
+    // diagnóstico sin datos personales: solo etiquetas cortas de pestañas, botones y ventanas visibles
+    const vista = await p.evaluate(() => ({ pestanas: [...document.querySelectorAll('li.nav-item')].filter(x => x.offsetParent).map(x => x.innerText.trim()).filter(t => t && t.length < 25).slice(0, 15),
+      botones: [...document.querySelectorAll('button')].filter(x => x.offsetParent).map(x => x.innerText.trim()).filter(t => t && t.length < 30 && !/\d{3,}/.test(t)).slice(0, 25),
+      ventanas: [...document.querySelectorAll('.modal.show,[role=dialog]')].filter(x => x.offsetParent).length })).catch(() => ({}));
     const [nueva] = await Promise.all([ctx.waitForEvent('page', { timeout: 30000 }).catch(() => null), clic(p, 'button', 'Buscar Cruceros')]);
     c = nueva || p; await c.waitForLoadState('networkidle', { timeout: 90000 }).catch(() => {});
-    const diagP = { fecha: new Date().toISOString(), url: c.url().replace(/\?.*$/, ''), titulo: (await c.title().catch(() => '')).slice(0, 80), nueva: !!nueva };
+    const diagP = { fecha: new Date().toISOString(), url: c.url().replace(/\?.*$/, ''), titulo: (await c.title().catch(() => '')).slice(0, 80), nueva: !!nueva, liOk, btnOk, vista };
     log('pestaña de cruceros:', diagP.url, '|', diagP.titulo); try { fs.mkdirSync('vivo', { recursive: true }); fs.writeFileSync('vivo/_pestana.json', JSON.stringify(diagP)); } catch {}
     await c.evaluate(LIB);
     return true;
