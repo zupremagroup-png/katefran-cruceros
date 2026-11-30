@@ -1,0 +1,159 @@
+{
+ "fecha": "2026-11-30T05:47:42.806Z",
+ "boton": {
+  "x": 326.5,
+  "y": 475.265625,
+  "tag": "BUTTON",
+  "cls": "btn btn-outline-primary btn-icon mr-1"
+ },
+ "info": true,
+ "informacion": {
+  "titulo": "× BARCO: AMACLEO Compartir Itinerario Otras fechas de navegación Información del",
+  "clases": "modal fade show",
+  "pestanas": [
+   "×",
+   "Compartir",
+   "Itinerario",
+   "Otras fechas de navegación",
+   "Información del crucero",
+   "Información de navegación",
+   "Políticas",
+   "Compartir itinerario",
+   "Luxor",
+   "Luxor",
+   "Edfu",
+   "Aswan",
+   "Aswan",
+   "Kom Ombo",
+   "Luxor",
+   "Qena",
+   "Luxor"
+  ],
+  "titulos": [],
+  "items": [
+   "Otras fechas de navegación",
+   "Información del crucero",
+   "Información de navegación",
+   "Día 1: Luxor vie. 1 de oct. de 2027 | Salir",
+   "Día 2: Luxor sáb. 2 de oct. de 2027",
+   "Día 3: Edfu dom. 3 de oct. de 2027",
+   "Día 4: Aswan lun. 4 de oct. de 2027",
+   "Día 5: Aswan mar. 5 de oct. de 2027",
+   "Día 5: Kom Ombo mar. 5 de oct. de 2027",
+   "Día 6: Luxor mié. 6 de oct. de 2027",
+   "Día 7: Qena jue. 7 de oct. de 2027",
+   "Día 8: Luxor vie. 8 de oct. de 2027"
+  ],
+  "imgs": [
+   "https://contents.odysol.com//content/images/cruise/8138/logo_190.png",
+   "https://contents.odysol.com//content/images/Itineraries/LXR_EDFU_ASW_OMBO_LXR_QENA_LXR.jpg"
+  ],
+  "videos": [],
+  "texto": "× BARCO: AMACLEO Compartir Itinerario Otras fechas de navegación Información del crucero Políticas Compartir itinerario Día 1: Luxor vie. 1 de oct. de 2027 | Salir Día 2: Luxor sáb. 2 de oct. de 2027 Día 3: Edfu dom. 3 de oct. de 2027 Día 4: Aswan lun. 4 de oct. de 2027 Día 5: Aswan mar. 5 de oct. de 2027 Día 5: Kom Ombo mar. 5 de oct. de 2027 Día 6: Luxor mié. 6 de oct. de 2027 Día 7: Qena jue. 7 de oct. de 2027 Día 8: Luxor vie. 8 de oct. de 2027"
+ },
+ "galeria_clic": false,
+ "galeria": {
+  "imgs": [
+   "https://contents.odysol.com//content/images/cruise/8138/logo_190.png",
+   "https://contents.odysol.com//content/images/Itineraries/LXR_EDFU_ASW_OMBO_LXR_QENA_LXR.jpg"
+  ],
+  "videos": [],
+  "titulos": [],
+  "items": [
+   "Otras fechas de navegación",
+   "Información del crucero",
+   "Información de navegación",
+   "Día 1: Luxor vie. 1 de oct. de 2027 | Salir",
+   "Día 2: Luxor sáb. 2 de oct. de 2027",
+   "Día 3: Edfu dom. 3 de oct. de 2027",
+   "Día 4: Aswan lun. 4 de oct. de 2027",
+   "Día 5: Aswan mar. 5 de oct. de 2027",
+   "Día 5: Kom Ombo mar. 5 de oct. de 2027",
+   "Día 6: Luxor mié. 6 de oct. de 2027",
+   "Día 7: Qena jue. 7 de oct. de 2027",
+   "Día 8: Luxor vie. 8 de oct. de 2027"
+  ],
+  "texto": "× BARCO: AMACLEO Compartir Itinerario Otras fechas de navegación Información del crucero Políticas Compartir itinerario Día 1: Luxor vie. 1 de oct. de 2027 | Salir Día 2: Luxor sáb. 2 de oct. de 2027 Día 3: Edfu dom. 3 de oct. de 2027 Día 4: Aswan lun. 4 de oct. de 2027 Día 5: Aswan mar. 5 de oct. de 2027 Día 5: Kom Ombo mar. 5 de oct. de 2027 Día 6: Luxor mié. 6 de oct. de 2027 Día 7: Qena jue. 7 de oct. de 2027 Día 8: Luxor vie. 8 de oct. de 2027"
+ },
+ "camarotes_clic": false,
+ "camarotes": {
+  "imgs": [
+   "https://contents.odysol.com//content/images/cruise/8138/logo_190.png",
+   "https://contents.odysol.com//content/images/Itineraries/LXR_EDFU_ASW_OMBO_LXR_QENA_LXR.jpg"
+  ],
+  "videos": [],
+  "titulos": [],
+  "items": [
+   "Otras fechas de navegación",
+   "Información del crucero",
+   "Información de navegación",
+   "Día 1: Luxor vie. 1 de oct. de 2027 | Salir",
+   "Día 2: Luxor sáb. 2 de oct. de 2027",
+   "Día 3: Edfu dom. 3 de oct. de 2027",
+   "Día 4: Aswan lun. 4 de oct. de 2027",
+   "Día 5: Aswan mar. 5 de oct. de 2027",
+   "Día 5: Kom Ombo mar. 5 de oct. de 2027",
+   "Día 6: Luxor mié. 6 de oct. de 2027",
+   "Día 7: Qena jue. 7 de oct. de 2027",
+   "Día 8: Luxor vie. 8 de oct. de 2027"
+  ],
+  "texto": "× BARCO: AMACLEO Compartir Itinerario Otras fechas de navegación Información del crucero Políticas Compartir itinerario Día 1: Luxor vie. 1 de oct. de 2027 | Salir Día 2: Luxor sáb. 2 de oct. de 2027 Día 3: Edfu dom. 3 de oct. de 2027 Día 4: Aswan lun. 4 de oct. de 2027 Día 5: Aswan mar. 5 de oct. de 2027 Día 5: Kom Ombo mar. 5 de oct. de 2027 Día 6: Luxor mié. 6 de oct. de 2027 Día 7: Qena jue. 7 de oct. de 2027 Día 8: Luxor vie. 8 de oct. de 2027"
+ },
+ "datos_clic": false,
+ "datos": {
+  "imgs": [
+   "https://contents.odysol.com//content/images/cruise/8138/logo_190.png",
+   "https://contents.odysol.com//content/images/Itineraries/LXR_EDFU_ASW_OMBO_LXR_QENA_LXR.jpg"
+  ],
+  "videos": [],
+  "titulos": [],
+  "items": [
+   "Otras fechas de navegación",
+   "Información del crucero",
+   "Información de navegación",
+   "Día 1: Luxor vie. 1 de oct. de 2027 | Salir",
+   "Día 2: Luxor sáb. 2 de oct. de 2027",
+   "Día 3: Edfu dom. 3 de oct. de 2027",
+   "Día 4: Aswan lun. 4 de oct. de 2027",
+   "Día 5: Aswan mar. 5 de oct. de 2027",
+   "Día 5: Kom Ombo mar. 5 de oct. de 2027",
+   "Día 6: Luxor mié. 6 de oct. de 2027",
+   "Día 7: Qena jue. 7 de oct. de 2027",
+   "Día 8: Luxor vie. 8 de oct. de 2027"
+  ],
+  "texto": "× BARCO: AMACLEO Compartir Itinerario Otras fechas de navegación Información del crucero Políticas Compartir itinerario Día 1: Luxor vie. 1 de oct. de 2027 | Salir Día 2: Luxor sáb. 2 de oct. de 2027 Día 3: Edfu dom. 3 de oct. de 2027 Día 4: Aswan lun. 4 de oct. de 2027 Día 5: Aswan mar. 5 de oct. de 2027 Día 5: Kom Ombo mar. 5 de oct. de 2027 Día 6: Luxor mié. 6 de oct. de 2027 Día 7: Qena jue. 7 de oct. de 2027 Día 8: Luxor vie. 8 de oct. de 2027"
+ },
+ "planos_clic": false,
+ "planos": {
+  "imgs": [
+   "https://contents.odysol.com//content/images/cruise/8138/logo_190.png",
+   "https://contents.odysol.com//content/images/Itineraries/LXR_EDFU_ASW_OMBO_LXR_QENA_LXR.jpg"
+  ],
+  "videos": [],
+  "titulos": [],
+  "items": [
+   "Otras fechas de navegación",
+   "Información del crucero",
+   "Información de navegación",
+   "Día 1: Luxor vie. 1 de oct. de 2027 | Salir",
+   "Día 2: Luxor sáb. 2 de oct. de 2027",
+   "Día 3: Edfu dom. 3 de oct. de 2027",
+   "Día 4: Aswan lun. 4 de oct. de 2027",
+   "Día 5: Aswan mar. 5 de oct. de 2027",
+   "Día 5: Kom Ombo mar. 5 de oct. de 2027",
+   "Día 6: Luxor mié. 6 de oct. de 2027",
+   "Día 7: Qena jue. 7 de oct. de 2027",
+   "Día 8: Luxor vie. 8 de oct. de 2027"
+  ],
+  "texto": "× BARCO: AMACLEO Compartir Itinerario Otras fechas de navegación Información del crucero Políticas Compartir itinerario Día 1: Luxor vie. 1 de oct. de 2027 | Salir Día 2: Luxor sáb. 2 de oct. de 2027 Día 3: Edfu dom. 3 de oct. de 2027 Día 4: Aswan lun. 4 de oct. de 2027 Día 5: Aswan mar. 5 de oct. de 2027 Día 5: Kom Ombo mar. 5 de oct. de 2027 Día 6: Luxor mié. 6 de oct. de 2027 Día 7: Qena jue. 7 de oct. de 2027 Día 8: Luxor vie. 8 de oct. de 2027"
+ },
+ "red": [
+  "200 https://cruise.traveladvantage.com/nitroapi/v2/cruise?&sortColumn=cruiselinePriority&sortOrder=asc&includeFacets=uniqueId&pageSize=9&fetchFacets=true&groupByItineraryId=true&applyExchangeRates=true&ig",
+  "200 https://contents.odysol.com//content/images/cruise/8138/15664/ship_520.jpg",
+  "200 https://cruise.traveladvantage.com/nitroapi/v2/ship/GetDetails/15664?requestSource=1",
+  "200 https://cruise.traveladvantage.com/nitroapi/v2/cruise/listsimiliar?packageId=1712933&packageTourId=-1&applyExchangeRates=true&ignoreCruiseTaxInclusivePref=true&requestSource=1",
+  "200 https://cruise.traveladvantage.com/nitroapi/v2/cruiseline/8138?requestSource=1",
+  "200 https://cruise.traveladvantage.com/nitroapi/v2/cruise/itinerary/694097?requestSource=1"
+ ],
+ "ms": 27962
+}
