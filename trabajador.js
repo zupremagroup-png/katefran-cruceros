@@ -67,6 +67,12 @@ function subir(msg) {
       if (!nv) await p.waitForURL(/cruise\.traveladvantage\.com/i, { timeout: 30000 }).catch(() => {}); return [nv]; })();
     c = nueva || p; await c.waitForLoadState('networkidle', { timeout: 90000 }).catch(() => {});
     const diagP = { fecha: new Date().toISOString(), url: c.url().replace(/\?.*$/, ''), titulo: (await c.title().catch(() => '')).slice(0, 80), nueva: !!nueva, liOk, btnOk, vista,
+      panel: await p.evaluate(() => { const pane = document.querySelector('#cruises'); if (!pane) return 'sin #cruises';
+        return { activo: pane.className.slice(0, 60), visible: !!pane.offsetParent, controles: [...pane.querySelectorAll('button,a,input,select')].map(x => x.tagName + ':' + (x.type || '') + ':' + (x.id || x.name || '') + ':' + (x.innerText || x.value || '').trim().slice(0, 25)).slice(0, 15) }; }).catch(e => 'err ' + e.message),
+      codigo: await p.evaluate(async () => { const out = [];
+        for (const sc of document.querySelectorAll('script')) { const t = sc.textContent || ''; let k = t.indexOf('cust_token'); while (k >= 0 && out.length < 4) { out.push(t.slice(Math.max(0, k - 400), k + 300).replace(/\s+/g, ' ')); k = t.indexOf('cust_token', k + 300); } }
+        if (!out.length) for (const sc of [...document.querySelectorAll('script[src]')].slice(0, 40)) { try { const t = await (await fetch(sc.src)).text(); const k = t.indexOf('cust_token'); if (k >= 0) { out.push(sc.src.replace(/[?].*$/, '') + ' :: ' + t.slice(Math.max(0, k - 500), k + 300).replace(/\s+/g, ' ')); if (out.length >= 3) break; } } catch {} }
+        return out; }).catch(e => ['err ' + e.message]),
       sso: await p.evaluate(() => { const f = document.querySelector('form[action*="customer-sso/login"]'); if (!f) return null;
         return { metodo: f.method, target: f.target, campos: [...f.elements].map(i => (i.name || i.id || i.tagName) + ':' + i.type + ':' + (i.value ? 'con valor (' + i.value.length + ')' : 'vacío')).slice(0, 15),
           visible: !!f.offsetParent, padre: (f.parentElement && (f.parentElement.id || f.parentElement.className) || '').toString().slice(0, 60) }; }).catch(() => null),
