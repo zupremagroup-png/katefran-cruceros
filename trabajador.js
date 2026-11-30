@@ -57,11 +57,14 @@ function subir(msg) {
     const vista = await p.evaluate(() => ({ pestanas: [...document.querySelectorAll('li.nav-item')].filter(x => x.offsetParent).map(x => x.innerText.trim()).filter(t => t && t.length < 25).slice(0, 15),
       botones: [...document.querySelectorAll('button')].filter(x => x.offsetParent).map(x => x.innerText.trim()).filter(t => t && t.length < 30 && !/\d{3,}/.test(t)).slice(0, 25),
       ventanas: [...document.querySelectorAll('.modal.show,[role=dialog]')].filter(x => x.offsetParent).length })).catch(() => ({}));
-    const [nueva] = await (async () => { const [nv] = await Promise.all([ctx.waitForEvent('page', { timeout: 30000 }).catch(() => null), p.evaluate(() => {
-      // formulario oculto que lleva a cruise.traveladvantage.com con la sesión (antes lo enviaba el botón «Buscar Cruceros»)
-      const f = document.querySelector('form[action*="customer-sso/login"]'); if (f) { const b = f.querySelector('button,[type=submit]'); if (b) b.click(); else f.submit(); return 'sso'; }
-      const b = [...document.querySelectorAll('button')].find(x => /^ *Buscar Cruceros *$/i.test(x.innerText) && x.offsetParent); if (b) { b.click(); return 'boton'; } return null; }).catch(() => null)]);
-      if (!nv) await p.waitForURL(/cruise\.traveladvantage\.com/i, { timeout: 60000 }).catch(() => {}); return [nv]; })();
+    const [nueva] = await (async () => {
+      // pestaña «Cruceros» (hay dos: la fija y la principal) → panel #cruises → su botón de búsqueda (la página genera cust_token y abre cruceros)
+      await p.evaluate(() => document.querySelectorAll('a[aria-controls="cruises"]').forEach(a => a.click())).catch(() => {}); await p.waitForTimeout(2500);
+      const xy = await p.evaluate(() => { const pane = document.querySelector('#cruises'); if (!pane) return null;
+        const b = [...pane.querySelectorAll('button,a.btn,input[type=submit]')].find(x => x.offsetParent); if (!b) return null;
+        b.scrollIntoView({ block: 'center' }); const q = b.getBoundingClientRect(); return [q.x + q.width / 2, q.y + q.height / 2]; }).catch(() => null);
+      const [nv] = await Promise.all([ctx.waitForEvent('page', { timeout: 30000 }).catch(() => null), xy ? p.mouse.click(xy[0], xy[1]) : Promise.resolve()]);
+      if (!nv) await p.waitForURL(/cruise\.traveladvantage\.com/i, { timeout: 30000 }).catch(() => {}); return [nv]; })();
     c = nueva || p; await c.waitForLoadState('networkidle', { timeout: 90000 }).catch(() => {});
     const diagP = { fecha: new Date().toISOString(), url: c.url().replace(/\?.*$/, ''), titulo: (await c.title().catch(() => '')).slice(0, 80), nueva: !!nueva, liOk, btnOk, vista,
       sso: await p.evaluate(() => { const f = document.querySelector('form[action*="customer-sso/login"]'); if (!f) return null;
