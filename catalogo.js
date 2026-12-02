@@ -14,6 +14,11 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
   const ok = /Puntos de Lealtad|Desconectarse/i.test(await p.evaluate(() => document.body.innerText));
   console.log(new Date().toISOString(), 'sesión:', ok ? 'ACTIVA' : 'CERRADA', p.url());
   if (!ok) { await b.close(); return; }
+  // ⛔ 2-dic-2026: con la membresía vencida la sesión sigue «abierta», pero TA manda a Facturación y no deja buscar cruceros (el catálogo quedó parado desde el 30-nov sin aviso)
+  const vencida = /p=creditcard|\/billing/i.test(p.url()) || /membres[ií]a[^.]{0,40}(expir|venc)|membership[^.]{0,40}expired/i.test(await p.evaluate(() => document.body.innerText));
+  console.log('membresía:', vencida ? 'VENCIDA' : 'OK');
+  if (dir) fs.writeFileSync(path.join(dir, 'membresia.txt'), vencida ? 'VENCIDA' : 'OK');
+  if (vencida) { await b.close(); return; }
   // TA cambia la sesión en cada uso: se guarda la renovada YA y otra vez al final (si algo falla, la próxima vuelta sigue viva)
   const guardar = async () => { try { fs.writeFileSync(f, JSON.stringify(await ctx.storageState())); } catch (e) { console.log('no se pudo guardar sesión', e.message); } };
   await guardar();
