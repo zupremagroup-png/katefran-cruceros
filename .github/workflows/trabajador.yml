@@ -173,3 +173,15 @@ jobs:
             gh issue close "$abierto" -R "$GITHUB_REPOSITORY" --comment "La sesión volvió a estar activa ($(date -u +%F' '%H:%M) UTC). Precios en vivo funcionando." && echo "alerta cerrada"
             tg "✅ KateFran Cruceros: la sesión de Travel Advantage volvió a estar activa. Precios en vivo funcionando."
           fi
+      # ⛔ 05-dic-2026 (Francisco): todo error tiene que llegar al Telegram
+      - name: Aviso si algo falló
+        if: failure()
+        continue-on-error: true
+        env:
+          TG_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TG_CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TA_LLAVE: ${{ secrets.TA_LLAVE }}
+        run: |
+          [ -f scripts/tg.sh ] || { echo "sin scripts/tg.sh"; exit 0; }
+          . scripts/tg.sh
+          tg "⚠️ KateFran Cruceros: falló «${{ github.workflow }}» ($(TZ=America/Lima date '+%d/%m %H:%M')). La web sigue con el catálogo anterior. Detalle: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
