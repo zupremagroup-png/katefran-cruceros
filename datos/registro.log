@@ -137,3 +137,11 @@ catálogo: 16440 de 16484 itinerarios | 36956 salidas
 itinerarios: en caché 10088 | nuevos por pedir 2633
 muestra itinerario 767538 {"isSucceed":true,"data":{"id":767538,"nodes":[{"port":{"code":"SGN","type":"CruisePort","internalCode":"SGN"},"description":"Ho Chi Minh City","longDescription":"Transfer to My Tho<li>Ho Chi Minh City-DEPART</li>"},{"port":{"code":"MUT","type":"CruisePort","internalCode":"MYTH"},"description":"My Tho Port","longDescription":"ARRIVE<li>My Tho Port-EMBARKATION</li><li>My Tho Port-Welcome Dinner</li
 itinerarios: nuevos 2628 | fallos 5 | total en caché 12716 | puertos con texto 0
+2026-12-09T14:00:03.516Z sesión: ACTIVA https://www.traveladvantage.com/home
+membresía: OK
+pestaña true | itinerarios: 16566
+maestros: nombres guardados
+catálogo: 16633 de 16566 itinerarios | 37667 salidas
+itinerarios: en caché 12716 | nuevos por pedir 162
+muestra itinerario 758717 {"isSucceed":true,"data":{"id":758717,"nodes":[{"port":{"code":"MSY","type":"CruisePort","internalCode":"MSY"},"departureTime":"16:30:00","description":"New Orleans, La"},{"port":{"code":"FS1","internalCode":"SEAD"},"dayOffSet":1,"description":"Fun Day At Sea","type":"Sea"},{"port":{"code":"FS1","internalCode":"SEAD"},"dayOffSet":2,"description":"Fun Day At Sea","type":"Sea"},{"port":{"code":"BZE"
+itinerarios: nuevos 152 | fallos 10 | total en caché 12868 | puertos con texto 0
