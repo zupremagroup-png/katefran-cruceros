@@ -129,3 +129,11 @@ membresía: OK
 pestaña true | itinerarios: null
 2026-12-08T06:24:29.377Z sesión: CERRADA https://www.traveladvantage.com/login
 2026-12-08T18:49:35.876Z sesión: CERRADA https://www.traveladvantage.com/login
+2026-12-09T02:27:40.506Z sesión: ACTIVA https://www.traveladvantage.com/home
+membresía: OK
+pestaña true | itinerarios: 16484
+maestros: nombres guardados
+catálogo: 16440 de 16484 itinerarios | 36956 salidas
+itinerarios: en caché 10088 | nuevos por pedir 2633
+muestra itinerario 767538 {"isSucceed":true,"data":{"id":767538,"nodes":[{"port":{"code":"SGN","type":"CruisePort","internalCode":"SGN"},"description":"Ho Chi Minh City","longDescription":"Transfer to My Tho<li>Ho Chi Minh City-DEPART</li>"},{"port":{"code":"MUT","type":"CruisePort","internalCode":"MYTH"},"description":"My Tho Port","longDescription":"ARRIVE<li>My Tho Port-EMBARKATION</li><li>My Tho Port-Welcome Dinner</li
+itinerarios: nuevos 2628 | fallos 5 | total en caché 12716 | puertos con texto 0
