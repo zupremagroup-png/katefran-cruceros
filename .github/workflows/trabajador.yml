@@ -24,7 +24,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   turno:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # fijo: ubuntu-latest pasó a 26.04 y Playwright --with-deps no encuentra sus fuentes (10-dic-2026)
     timeout-minutes: 359
     steps:
       - run: echo "FIN=$(( $(date +%s) + 350*60 ))" >> $GITHUB_ENV; echo "INICIO=$(date +%s)" >> $GITHUB_ENV
