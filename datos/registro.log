@@ -145,3 +145,11 @@ catálogo: 16633 de 16566 itinerarios | 37667 salidas
 itinerarios: en caché 12716 | nuevos por pedir 162
 muestra itinerario 758717 {"isSucceed":true,"data":{"id":758717,"nodes":[{"port":{"code":"MSY","type":"CruisePort","internalCode":"MSY"},"departureTime":"16:30:00","description":"New Orleans, La"},{"port":{"code":"FS1","internalCode":"SEAD"},"dayOffSet":1,"description":"Fun Day At Sea","type":"Sea"},{"port":{"code":"FS1","internalCode":"SEAD"},"dayOffSet":2,"description":"Fun Day At Sea","type":"Sea"},{"port":{"code":"BZE"
 itinerarios: nuevos 152 | fallos 10 | total en caché 12868 | puertos con texto 0
+2026-12-10T01:32:28.231Z sesión: ACTIVA https://www.traveladvantage.com/home
+membresía: OK
+pestaña true | itinerarios: 16502
+maestros: nombres guardados
+catálogo: 16579 de 16502 itinerarios | 37355 salidas
+itinerarios: en caché 12868 | nuevos por pedir 103
+muestra itinerario 596039 {"isSucceed":true,"data":{"id":596039,"nodes":[{"port":{"code":"LGB","type":"CruisePort","internalCode":"LGB"},"departureTime":"15:30:00","description":"Long Beach (Los Angeles), Ca"},{"port":{"code":"ENS","type":"CruisePort","internalCode":"ESE"},"departureTime":"17:00:00","arrivalTime":"08:00:00","dayOffSet":1,"description":"Ensenada, Mexico"},{"port":{"code":"FS1","internalCode":"SEAD"},"dayOff
+itinerarios: nuevos 103 | fallos 0 | total en caché 12971 | puertos con texto 0
