@@ -169,3 +169,11 @@ catálogo: 16594 de 16489 itinerarios | 37442 salidas
 itinerarios: en caché 13078 | nuevos por pedir 45
 muestra itinerario 634043 {"isSucceed":true,"data":{"id":634043,"nodes":[{"port":{"code":"SOU","type":"CruisePort","internalCode":"SOU"},"departureTime":"20:00:00","description":"Southampton (London) United Kingdom"},{"port":{"code":"ATC","internalCode":"SEAD"},"dayOffSet":1,"description":"At sea","type":"Sea"},{"port":{"code":"HAM","type":"CruisePort","internalCode":"HAM"},"departureTime":"20:00:00","arrivalTime":"07:00:0
 itinerarios: nuevos 43 | fallos 2 | total en caché 13121 | puertos con texto 0
+2026-12-11T14:47:17.004Z sesión: ACTIVA https://www.traveladvantage.com/home
+membresía: OK
+pestaña true | itinerarios: 16739
+maestros: nombres guardados
+catálogo: 16877 de 16739 itinerarios | 38190 salidas
+itinerarios: en caché 13121 | nuevos por pedir 215
+muestra itinerario 579723 {"isSucceed":true,"data":{"id":579723,"nodes":[{"port":{"code":"BNE","type":"CruisePort","internalCode":"BNE"},"departureTime":"15:00:00","description":"Brisbane, Australia"},{"port":{"code":"FS1","internalCode":"SEAD"},"dayOffSet":1,"description":"Fun Day At Sea","type":"Sea"},{"port":{"code":"FS1","internalCode":"SEAD"},"dayOffSet":2,"description":"Fun Day At Sea","type":"Sea"},{"port":{"code":"
+itinerarios: nuevos 185 | fallos 30 | total en caché 13306 | puertos con texto 0
