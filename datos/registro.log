@@ -185,3 +185,11 @@ catálogo: 16750 de 16708 itinerarios | 37813 salidas
 itinerarios: en caché 13306 | nuevos por pedir 317
 muestra itinerario 771063 {"isSucceed":true,"data":{"id":771063,"nodes":[{"port":{"code":"Lyon","type":"CruisePort","internalCode":"LYS"},"description":"Lyon","longDescription":"LYON – EMBARKATION. Board the ship for your <i>Colors of Provence (Christmas)</i> cruise. (D)<li>Lyon-EMBARKATION</li>"},{"port":{"code":"Lyon","type":"CruisePort","internalCode":"LYS"},"dayOffSet":1,"description":"Lyon","longDescription":"LYON. Di
 itinerarios: nuevos 315 | fallos 2 | total en caché 13621 | puertos con texto 0
+2026-12-12T13:52:42.190Z sesión: ACTIVA https://www.traveladvantage.com/home
+membresía: OK
+pestaña true | itinerarios: 16753
+maestros: nombres guardados
+catálogo: 16825 de 16753 itinerarios | 38403 salidas
+itinerarios: en caché 13621 | nuevos por pedir 45
+muestra itinerario 757310 {"isSucceed":true,"data":{"id":757310,"nodes":[{"port":{"code":"SYW","type":"CruisePort","internalCode":"SYD"},"departureTime":"15:00:00","description":"Sydney (White Bay), Australia"},{"port":{"code":"FS1","internalCode":"SEAD"},"dayOffSet":1,"description":"Fun Day At Sea","type":"Sea"},{"port":{"code":"XM0","type":"CruisePort","internalCode":"MET"},"departureTime":"18:00:00","arrivalTime":"08:00
+itinerarios: nuevos 44 | fallos 1 | total en caché 13665 | puertos con texto 0
