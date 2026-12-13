@@ -201,3 +201,11 @@ catálogo: 16643 de 16649 itinerarios | 37647 salidas
 itinerarios: en caché 13665 | nuevos por pedir 10
 muestra itinerario 746221 {"isSucceed":true,"data":{"id":746221,"nodes":[{"port":{"code":"MIA","type":"CruisePort","internalCode":"MIA"},"departureTime":"16:00:00","description":"Miami Etats-Unis"},{"port":{"code":"1SC","type":"CruisePort","internalCode":"OCAY"},"departureTime":"18:00:00","arrivalTime":"08:00:00","dayOffSet":1,"description":"Ocean Cay MSC Marine Reserve Bahamas"},{"port":{"code":"ATC","type":"CruisePort","
 itinerarios: nuevos 10 | fallos 0 | total en caché 13675 | puertos con texto 0
+2026-12-13T12:57:25.921Z sesión: ACTIVA https://www.traveladvantage.com/home
+membresía: OK
+pestaña true | itinerarios: 16586
+maestros: nombres guardados
+catálogo: 16595 de 16586 itinerarios | 37616 salidas
+itinerarios: en caché 13675 | nuevos por pedir 40
+muestra itinerario 762994 {"isSucceed":true,"data":{"id":762994,"nodes":[{"port":{"code":"BGI","type":"CruisePort","internalCode":"BGI"},"departureTime":"21:00:00","description":"Bridgetown Barbados"},{"port":{"code":"KTN","type":"CruisePort","internalCode":"KGTN"},"departureTime":"19:00:00","arrivalTime":"08:00:00","dayOffSet":1,"description":"Kingstown St Vincent & The Grenadines"},{"port":{"code":"STG","type":"CruisePor
+itinerarios: nuevos 40 | fallos 0 | total en caché 13715 | puertos con texto 0
