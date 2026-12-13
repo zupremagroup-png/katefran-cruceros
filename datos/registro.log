@@ -193,3 +193,11 @@ catálogo: 16825 de 16753 itinerarios | 38403 salidas
 itinerarios: en caché 13621 | nuevos por pedir 45
 muestra itinerario 757310 {"isSucceed":true,"data":{"id":757310,"nodes":[{"port":{"code":"SYW","type":"CruisePort","internalCode":"SYD"},"departureTime":"15:00:00","description":"Sydney (White Bay), Australia"},{"port":{"code":"FS1","internalCode":"SEAD"},"dayOffSet":1,"description":"Fun Day At Sea","type":"Sea"},{"port":{"code":"XM0","type":"CruisePort","internalCode":"MET"},"departureTime":"18:00:00","arrivalTime":"08:00
 itinerarios: nuevos 44 | fallos 1 | total en caché 13665 | puertos con texto 0
+2026-12-13T01:25:08.490Z sesión: ACTIVA https://www.traveladvantage.com/home
+membresía: OK
+pestaña true | itinerarios: 16649
+maestros: nombres guardados
+catálogo: 16643 de 16649 itinerarios | 37647 salidas
+itinerarios: en caché 13665 | nuevos por pedir 10
+muestra itinerario 746221 {"isSucceed":true,"data":{"id":746221,"nodes":[{"port":{"code":"MIA","type":"CruisePort","internalCode":"MIA"},"departureTime":"16:00:00","description":"Miami Etats-Unis"},{"port":{"code":"1SC","type":"CruisePort","internalCode":"OCAY"},"departureTime":"18:00:00","arrivalTime":"08:00:00","dayOffSet":1,"description":"Ocean Cay MSC Marine Reserve Bahamas"},{"port":{"code":"ATC","type":"CruisePort","
+itinerarios: nuevos 10 | fallos 0 | total en caché 13675 | puertos con texto 0
