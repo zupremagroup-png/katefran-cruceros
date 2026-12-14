@@ -209,3 +209,11 @@ catálogo: 16595 de 16586 itinerarios | 37616 salidas
 itinerarios: en caché 13675 | nuevos por pedir 40
 muestra itinerario 762994 {"isSucceed":true,"data":{"id":762994,"nodes":[{"port":{"code":"BGI","type":"CruisePort","internalCode":"BGI"},"departureTime":"21:00:00","description":"Bridgetown Barbados"},{"port":{"code":"KTN","type":"CruisePort","internalCode":"KGTN"},"departureTime":"19:00:00","arrivalTime":"08:00:00","dayOffSet":1,"description":"Kingstown St Vincent & The Grenadines"},{"port":{"code":"STG","type":"CruisePor
 itinerarios: nuevos 40 | fallos 0 | total en caché 13715 | puertos con texto 0
+2026-12-14T00:29:44.231Z sesión: ACTIVA https://www.traveladvantage.com/home
+membresía: OK
+pestaña true | itinerarios: 16591
+maestros: nombres guardados
+catálogo: 16579 de 16591 itinerarios | 37484 salidas
+itinerarios: en caché 13715 | nuevos por pedir 20
+muestra itinerario 759462 {"isSucceed":true,"data":{"id":759462,"nodes":[{"port":{"code":"SOU","type":"CruisePort","internalCode":"SOU"},"departureTime":"16:00:00","description":"SOUTHAMPTON"},{"port":{},"dayOffSet":1,"description":"AT SEA","type":"Sea"},{"port":{},"dayOffSet":2,"description":"AT SEA","type":"Sea"},{"port":{},"dayOffSet":3,"description":"AT SEA","type":"Sea"},{"port":{"code":"FNC","type":"CruisePort","inte
+itinerarios: nuevos 20 | fallos 0 | total en caché 13735 | puertos con texto 0
