@@ -233,3 +233,11 @@ catálogo: 16677 de 16639 itinerarios | 37580 salidas
 itinerarios: en caché 13755 | nuevos por pedir 41
 muestra itinerario 771439 {"isSucceed":true,"data":{"id":771439,"nodes":[{"port":{"code":"REP","type":"CruisePort","internalCode":"SAI"},"description":"Siem Reap","longDescription":"Transfer to Kampong Cham"},{"port":{"code":"KPC","type":"CruisePort","internalCode":"KZCH"},"description":"Kampong Cham","longDescription":"EMBARKATION<li>Kampong Cham-Welcome dinner</li>"},{"port":{"code":"AKB","type":"CruisePort","internalCod
 itinerarios: nuevos 31 | fallos 10 | total en caché 13786 | puertos con texto 0
+2026-12-15T11:07:26.466Z sesión: ACTIVA https://www.traveladvantage.com/home
+membresía: OK
+pestaña true | itinerarios: 16772
+maestros: nombres guardados
+catálogo: 16681 de 16772 itinerarios | 37616 salidas
+itinerarios: en caché 13786 | nuevos por pedir 118
+muestra itinerario 745588 {"isSucceed":false,"advisories":[{"code":"2004","message":"No Data Found","type":"Error"}]}
+itinerarios: nuevos 117 | fallos 1 | total en caché 13903 | puertos con texto 0
