@@ -241,3 +241,11 @@ catálogo: 16681 de 16772 itinerarios | 37616 salidas
 itinerarios: en caché 13786 | nuevos por pedir 118
 muestra itinerario 745588 {"isSucceed":false,"advisories":[{"code":"2004","message":"No Data Found","type":"Error"}]}
 itinerarios: nuevos 117 | fallos 1 | total en caché 13903 | puertos con texto 0
+2026-12-15T22:39:47.994Z sesión: ACTIVA https://www.traveladvantage.com/home
+membresía: OK
+pestaña true | itinerarios: 16776
+maestros: nombres guardados
+catálogo: 16738 de 16776 itinerarios | 37615 salidas
+itinerarios: en caché 13903 | nuevos por pedir 442
+muestra itinerario 771533 {"isSucceed":true,"data":{"id":771533,"nodes":[{"port":{"code":"FLL","type":"CruisePort","internalCode":"FLL"},"departureTime":"16:00:00","description":"Fort Lauderdale, Florida, US"},{"port":{"code":"HMD","type":"CruisePort","internalCode":"HAFC"},"departureTime":"17:00:00","arrivalTime":"08:00:00","dayOffSet":1,"description":"RelaxAway Half Moon Cay, Bahamas","isTender":true},{"port":{"code":"SE
+itinerarios: nuevos 441 | fallos 1 | total en caché 14344 | puertos con texto 0
