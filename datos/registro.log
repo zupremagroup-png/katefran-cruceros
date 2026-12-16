@@ -257,3 +257,11 @@ catálogo: 16775 de 16845 itinerarios | 37739 salidas
 itinerarios: en caché 14344 | nuevos por pedir 86
 muestra itinerario 756534 {"isSucceed":true,"data":{"id":756534,"nodes":[{"port":{"code":"SYD","type":"CruisePort","internalCode":"SYD"},"departureTime":"15:00:00","description":"Sydney, Australia"},{"port":{"code":"FS1","internalCode":"SEAD"},"dayOffSet":1,"description":"Fun Day At Sea","type":"Sea"},{"port":{"code":"FS1","internalCode":"SEAD"},"dayOffSet":2,"description":"Fun Day At Sea","type":"Sea"},{"port":{"code":"FS
 itinerarios: nuevos 56 | fallos 30 | total en caché 14400 | puertos con texto 0
+2026-12-16T21:44:41.364Z sesión: ACTIVA https://www.traveladvantage.com/home
+membresía: OK
+pestaña true | itinerarios: 16794
+maestros: nombres guardados
+catálogo: 16711 de 16794 itinerarios | 37556 salidas
+itinerarios: en caché 14400 | nuevos por pedir 66
+muestra itinerario 772294 {"isSucceed":true,"data":{"id":772294,"nodes":[{"port":{"code":"SOU","type":"CruisePort","internalCode":"SOU"},"departureTime":"16:00:00","description":"SOUTHAMPTON, ENGLAND, UK"},{"port":{},"dayOffSet":1,"description":"AT SEA","type":"Sea"},{"port":{},"dayOffSet":2,"description":"AT SEA","type":"Sea"},{"port":{},"dayOffSet":3,"description":"AT SEA","type":"Sea"},{"port":{"code":"FNC","type":"Crui
+itinerarios: nuevos 60 | fallos 6 | total en caché 14460 | puertos con texto 0
