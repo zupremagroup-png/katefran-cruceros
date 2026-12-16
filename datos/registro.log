@@ -249,3 +249,11 @@ catálogo: 16738 de 16776 itinerarios | 37615 salidas
 itinerarios: en caché 13903 | nuevos por pedir 442
 muestra itinerario 771533 {"isSucceed":true,"data":{"id":771533,"nodes":[{"port":{"code":"FLL","type":"CruisePort","internalCode":"FLL"},"departureTime":"16:00:00","description":"Fort Lauderdale, Florida, US"},{"port":{"code":"HMD","type":"CruisePort","internalCode":"HAFC"},"departureTime":"17:00:00","arrivalTime":"08:00:00","dayOffSet":1,"description":"RelaxAway Half Moon Cay, Bahamas","isTender":true},{"port":{"code":"SE
 itinerarios: nuevos 441 | fallos 1 | total en caché 14344 | puertos con texto 0
+2026-12-16T10:12:52.190Z sesión: ACTIVA https://www.traveladvantage.com/home
+membresía: OK
+pestaña true | itinerarios: 16845
+maestros: nombres guardados
+catálogo: 16775 de 16845 itinerarios | 37739 salidas
+itinerarios: en caché 14344 | nuevos por pedir 86
+muestra itinerario 756534 {"isSucceed":true,"data":{"id":756534,"nodes":[{"port":{"code":"SYD","type":"CruisePort","internalCode":"SYD"},"departureTime":"15:00:00","description":"Sydney, Australia"},{"port":{"code":"FS1","internalCode":"SEAD"},"dayOffSet":1,"description":"Fun Day At Sea","type":"Sea"},{"port":{"code":"FS1","internalCode":"SEAD"},"dayOffSet":2,"description":"Fun Day At Sea","type":"Sea"},{"port":{"code":"FS
+itinerarios: nuevos 56 | fallos 30 | total en caché 14400 | puertos con texto 0
