@@ -281,3 +281,11 @@ catálogo: 16722 de 16830 itinerarios | 37534 salidas
 itinerarios: en caché 14523 | nuevos por pedir 98
 muestra itinerario 772293 {"isSucceed":true,"data":{"id":772293,"nodes":[{"port":{"code":"SOU","type":"CruisePort","internalCode":"SOU"},"departureTime":"16:00:00","description":"SOUTHAMPTON, ENGLAND, UK"},{"port":{},"dayOffSet":-3,"description":"AT SEA","type":"Sea"},{"port":{},"dayOffSet":-2,"description":"AT SEA","type":"Sea"},{"port":{},"dayOffSet":-1,"description":"AT SEA","type":"Sea"},{"port":{"code":"FNC","type":"C
 itinerarios: nuevos 87 | fallos 11 | total en caché 14610 | puertos con texto 0
+2026-12-18T10:08:42.293Z sesión: ACTIVA https://www.traveladvantage.com/home
+membresía: OK
+pestaña true | itinerarios: 16824
+maestros: nombres guardados
+catálogo: 16698 de 16824 itinerarios | 37653 salidas
+itinerarios: en caché 14610 | nuevos por pedir 659
+muestra itinerario 773069 {"isSucceed":true,"data":{"id":773069,"nodes":[{"port":{"code":"HAN","type":"CruisePort","internalCode":"HAN"},"description":"Hanoi","longDescription":"Hotel check-in"},{"port":{"code":"HAN","type":"CruisePort","internalCode":"HAN"},"dayOffSet":1,"description":"Hanoi","longDescription":"City tour & rickshaw ride<li>Hanoi-Water puppet show</li>"},{"port":{"code":"HAN","type":"CruisePort","internalC
+itinerarios: nuevos 652 | fallos 7 | total en caché 15262 | puertos con texto 0
