@@ -313,3 +313,11 @@ catálogo: 16588 de 16767 itinerarios | 37380 salidas
 itinerarios: en caché 15452 | nuevos por pedir 55
 muestra itinerario 773502 {"isSucceed":true,"data":{"id":773502,"nodes":[{"port":{"code":"SVN","type":"CruisePort","internalCode":"SVN"},"departureTime":"16:00:00","description":"Savona (Italy)","longDescription":""},{"port":{"code":"NAP","type":"CruisePort","internalCode":"NAP"},"departureTime":"21:00:00","arrivalTime":"14:00:00","dayOffSet":1,"description":"Naples (Italy)","longDescription":""},{"port":{"code":"PMO","typ
 itinerarios: nuevos 55 | fallos 0 | total en caché 15507 | puertos con texto 0
+2026-12-20T08:18:34.228Z sesión: ACTIVA https://www.traveladvantage.com/home
+membresía: OK
+pestaña true | itinerarios: 16769
+maestros: nombres guardados
+catálogo: 16587 de 16769 itinerarios | 37363 salidas
+itinerarios: en caché 15507 | nuevos por pedir 25
+muestra itinerario 773605 {"isSucceed":true,"data":{"id":773605,"nodes":[{"port":{"code":"TCI","type":"CruisePort","internalCode":"SCDT"},"departureTime":"23:59:00","description":"Santa Cruz (Tenerife)"},{"port":{"code":"TCI","type":"CruisePort","internalCode":"SCDT"},"departureTime":"21:30:00","arrivalTime":"00:01:00","dayOffSet":1,"description":"Santa Cruz (Tenerife)"},{"port":{"code":"ACE","type":"CruisePort","internalC
+itinerarios: nuevos 25 | fallos 0 | total en caché 15532 | puertos con texto 0
