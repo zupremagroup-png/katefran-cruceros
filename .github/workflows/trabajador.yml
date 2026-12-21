@@ -3,9 +3,11 @@ name: Cruceros — catálogo diario y cabinas en vivo
 # Único dueño de la sesión de Travel Advantage (TA cambia la sesión en cada uso: nunca usarla en dos lugares a la vez).
 # Turnos de ~6 h: al empezar revisa la sesión y, una vez al día, lee el catálogo completo; luego atiende «precio exacto» en vivo.
 # Secretos (los pone Francisco): TA_LLAVE (cifra la sesión) y TA_SESSION (solo la primera vez o si la sesión se cerró).
+# ⛔ 21-dic-2026 (cruceros-sin-cruce): SIN «schedule» aquí. Con concurrency, GitHub deja UNA sola corrida en espera por grupo;
+#    el turno que se encadena al final cancelaba a diario la programada que esperaba («cancelled» todos los días).
+#    El respaldo horario ahora es «vigia-turno.yml»: solo pide un turno si NO hay ninguno corriendo ni en espera.
+#    Candado: scripts/revisar-flujos.mjs (lo corre la vigía en cada vuelta y en cada push de flujos).
 on:
-  schedule:
-    - cron: "23 */6 * * *"   # respaldo (GitHub a veces no dispara los horarios en punto)
   workflow_dispatch:
     inputs:
       probar_telegram:
@@ -20,8 +22,8 @@ permissions:
   actions: write
   issues: write
 concurrency:
-  group: ta-sesion
-  cancel-in-progress: false
+  group: ta-sesion          # un solo dueño de la sesión TA a la vez
+  cancel-in-progress: false # ⛔ nunca cortar un turno en curso (perdería la sesión rotada)
 jobs:
   turno:
     runs-on: ubuntu-24.04   # fijo: ubuntu-latest pasó a 26.04 y Playwright --with-deps no encuentra sus fuentes (10-dic-2026)
@@ -51,7 +53,14 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm install --no-audit --no-fund
+        timeout-minutes: 10
+      # caché del navegador: el turno arranca más rápido (el sistema igual se instala con install-deps)
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-1.49.1
       - run: npx playwright install --with-deps chromium
+        timeout-minutes: 15
       - name: Recuperar sesión
         env:
           TA_SESION: ${{ secrets.TA_SESSION }}
@@ -125,6 +134,7 @@ jobs:
           git commit -q -m "Turno: sesión y registro $(date -u +%F_%H%M)" || true
           for i in 1 2 3; do git pull --rebase --autostash -q -X ours && git push -q && break; sleep 5; done
       - name: Cabinas en vivo (hasta el próximo turno)
+        timeout-minutes: 348   # tope por paso (el trabajador ya corta solo a FIN-4 min = min 346 del job): deja tiempo a «Guardar sesión» y a encadenar antes del tope del job (359)
         env:
           TA_LLAVE: ${{ secrets.TA_LLAVE }}
         run: node trabajador.js /tmp/ta.json
