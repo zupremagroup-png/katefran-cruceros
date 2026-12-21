@@ -329,3 +329,4 @@ catálogo: 16544 de 16749 itinerarios | 37302 salidas
 itinerarios: en caché 15532 | nuevos por pedir 8
 muestra itinerario 763883 {"isSucceed":true,"data":{"id":763883,"nodes":[{"port":{"code":"VLC","type":"CruisePort","internalCode":"VLC"},"departureTime":"21:00:00","description":"Valencia Spain"},{"port":{"code":"BCN","type":"CruisePort","internalCode":"BCN"},"departureTime":"18:00:00","arrivalTime":"09:00:00","dayOffSet":1,"description":"Barcelona Spain"},{"port":{"type":"CruisePort","internalCode":"MRS"},"arrivalTime":"0
 itinerarios: nuevos 8 | fallos 0 | total en caché 15540 | puertos con texto 0
+2026-12-21T15:49:48.754Z sesión: CERRADA https://www.traveladvantage.com/login
