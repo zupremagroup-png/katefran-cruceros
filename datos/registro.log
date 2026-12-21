@@ -330,3 +330,11 @@ itinerarios: en caché 15532 | nuevos por pedir 8
 muestra itinerario 763883 {"isSucceed":true,"data":{"id":763883,"nodes":[{"port":{"code":"VLC","type":"CruisePort","internalCode":"VLC"},"departureTime":"21:00:00","description":"Valencia Spain"},{"port":{"code":"BCN","type":"CruisePort","internalCode":"BCN"},"departureTime":"18:00:00","arrivalTime":"09:00:00","dayOffSet":1,"description":"Barcelona Spain"},{"port":{"type":"CruisePort","internalCode":"MRS"},"arrivalTime":"0
 itinerarios: nuevos 8 | fallos 0 | total en caché 15540 | puertos con texto 0
 2026-12-21T15:49:48.754Z sesión: CERRADA https://www.traveladvantage.com/login
+2026-12-21T20:22:29.883Z sesión: ACTIVA https://www.traveladvantage.com/home
+membresía: OK
+pestaña true | itinerarios: 16723
+maestros: nombres guardados
+catálogo: 16543 de 16723 itinerarios | 37299 salidas
+itinerarios: en caché 15540 | nuevos por pedir 22
+muestra itinerario 773643 {"isSucceed":true,"data":{"id":773643,"nodes":[{"port":{"code":"LPA","type":"CruisePort","internalCode":"LPS1"},"departureTime":"19:30:00","description":"Las Palmas (Gran Canaria)"},{"port":{"code":"FNC","type":"CruisePort","internalCode":"FNC"},"departureTime":"22:00:00","arrivalTime":"14:00:00","dayOffSet":1,"description":"Funchal (Madeira)"},{"port":{"code":"SEAD","internalCode":"SEAD"},"dayOff
+itinerarios: nuevos 21 | fallos 1 | total en caché 15561 | puertos con texto 0
