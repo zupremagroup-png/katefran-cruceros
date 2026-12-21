@@ -1,0 +1,45 @@
+name: Cruceros — vigía del turno (respaldo sin cruce)
+# ⛔ 21-dic-2026 «cruceros-sin-cruce»: reemplaza al «schedule» que estaba dentro de trabajador.yml.
+#    Antes: la corrida programada quedaba EN ESPERA en el grupo ta-sesion y el turno que se encadena al final la cancelaba (todos los días).
+#    Ahora: esta vigía NO usa el grupo ta-sesion; cada 6 h mira si hay un turno corriendo o en espera y, solo si no hay ninguno, pide uno.
+#    Si el último turno terminó en menos de 30 min (sesión cerrada), no insiste: eso lo avisa el propio trabajador por Telegram.
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main, cruceros-sin-cruce]
+    paths: [".github/workflows/**", "scripts/revisar-flujos.mjs"]
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: vigia-turno        # propio: nunca ta-sesion
+  cancel-in-progress: true
+jobs:
+  vigia:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Candado (flujos sin cruce)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/revisar-flujos.mjs --corridas
+      - name: ¿Hay turno? Si no, pedir uno
+        if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          activos=$(gh run list -R "$GITHUB_REPOSITORY" --workflow trabajador.yml -L 20 --json status \
+            -q '[.[] | select(.status=="in_progress" or .status=="queued" or .status=="pending" or .status=="waiting" or .status=="requested")] | length')
+          echo "turnos corriendo o en espera: $activos"
+          if [ "${activos:-0}" -gt 0 ]; then echo "hay turno: no se pide otro"; exit 0; fi
+          # último turno: si duró < 30 min la sesión está cerrada; no insistir (el trabajador ya avisó por Telegram)
+          ult=$(gh run list -R "$GITHUB_REPOSITORY" --workflow trabajador.yml -L 1 --json createdAt,updatedAt \
+            -q '.[0] | ((.updatedAt|fromdate) - (.createdAt|fromdate)) / 60 | floor' 2>/dev/null || echo 999)
+          edad=$(gh run list -R "$GITHUB_REPOSITORY" --workflow trabajador.yml -L 1 --json updatedAt \
+            -q '.[0] | (now - (.updatedAt|fromdate)) / 3600 | floor' 2>/dev/null || echo 999)
+          echo "último turno: duró ${ult} min, terminó hace ${edad} h"
+          if [ "${ult:-999}" -lt 30 ] && [ "${edad:-999}" -lt 24 ]; then echo "último turno corto (sesión cerrada): se reintenta una vez al día como máximo"; exit 0; fi
+          gh workflow run trabajador.yml --ref main -R "$GITHUB_REPOSITORY" && echo "turno pedido"
