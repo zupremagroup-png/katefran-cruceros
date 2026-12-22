@@ -338,3 +338,11 @@ catálogo: 16543 de 16723 itinerarios | 37299 salidas
 itinerarios: en caché 15540 | nuevos por pedir 22
 muestra itinerario 773643 {"isSucceed":true,"data":{"id":773643,"nodes":[{"port":{"code":"LPA","type":"CruisePort","internalCode":"LPS1"},"departureTime":"19:30:00","description":"Las Palmas (Gran Canaria)"},{"port":{"code":"FNC","type":"CruisePort","internalCode":"FNC"},"departureTime":"22:00:00","arrivalTime":"14:00:00","dayOffSet":1,"description":"Funchal (Madeira)"},{"port":{"code":"SEAD","internalCode":"SEAD"},"dayOff
 itinerarios: nuevos 21 | fallos 1 | total en caché 15561 | puertos con texto 0
+2026-12-22T11:59:43.499Z sesión: ACTIVA https://www.traveladvantage.com/home
+membresía: OK
+pestaña true | itinerarios: 16722
+maestros: nombres guardados
+catálogo: 16538 de 16722 itinerarios | 37295 salidas
+itinerarios: en caché 15561 | nuevos por pedir 23
+muestra itinerario 773758 {"isSucceed":false,"advisories":[{"code":"2004","message":"No Data Found","type":"Error"}]}
+itinerarios: nuevos 11 | fallos 12 | total en caché 15572 | puertos con texto 0
