@@ -354,3 +354,11 @@ catálogo: 16589 de 16733 itinerarios | 37349 salidas
 itinerarios: en caché 15572 | nuevos por pedir 32
 muestra itinerario 773758 {"isSucceed":true,"data":{"id":773758,"nodes":[{"port":{"code":"MVD","type":"CruisePort","internalCode":"MVD"},"departureTime":"16:30:00","description":"Montevideo (Uruguay)","longDescription":""},{"port":{"code":"SEAD","internalCode":"SEAD"},"dayOffSet":1,"type":"Sea"},{"port":{"code":"CAM","type":"CruisePort","internalCode":"CMBO"},"departureTime":"16:00:00","arrivalTime":"10:00:00","dayOffSet":
 itinerarios: nuevos 19 | fallos 13 | total en caché 15591 | puertos con texto 0
+2026-12-23T11:04:43.226Z sesión: ACTIVA https://www.traveladvantage.com/home
+membresía: OK
+pestaña true | itinerarios: 16989
+maestros: nombres guardados
+catálogo: 16876 de 16989 itinerarios | 37454 salidas
+itinerarios: en caché 15591 | nuevos por pedir 745
+muestra itinerario 742781 {"isSucceed":false,"advisories":[{"code":"2004","message":"No Data Found","type":"Error"}]}
+itinerarios: nuevos 47 | fallos 698 | total en caché 15638 | puertos con texto 0
