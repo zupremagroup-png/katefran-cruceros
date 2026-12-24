@@ -378,3 +378,11 @@ catálogo: 16720 de 16966 itinerarios | 37769 salidas
 itinerarios: en caché 15714 | nuevos por pedir 199
 muestra itinerario 774766 {"isSucceed":true,"data":{"id":774766,"nodes":[{"port":{"code":"PMO","type":"CruisePort","internalCode":"PMO"},"departureTime":"17:00:00","description":"Palermo (Sicily)","longDescription":""},{"port":{"code":"LGO","type":"CruisePort","internalCode":"LAGL"},"departureTime":"17:00:00","arrivalTime":"09:00:00","dayOffSet":1,"description":"La Goulette (Tunisia)","longDescription":""},{"port":{"code":
 itinerarios: nuevos 194 | fallos 5 | total en caché 15908 | puertos con texto 0
+2026-12-24T21:42:02.017Z sesión: ACTIVA https://www.traveladvantage.com/home
+membresía: OK
+pestaña true | itinerarios: 16903
+maestros: nombres guardados
+catálogo: 16611 de 16903 itinerarios | 37496 salidas
+itinerarios: en caché 15908 | nuevos por pedir 16
+muestra itinerario 752322 {"isSucceed":true,"data":{"id":752322,"nodes":[{"port":{"code":"LRM","type":"CruisePort","internalCode":"LRM"},"departureTime":"23:30:00","description":"La Romana Dominikanische Republik"},{"port":{"code":"IC1","type":"CruisePort","internalCode":"CATN"},"departureTime":"17:00:00","arrivalTime":"07:00:00","dayOffSet":1,"description":"Catalina Sugar Beach Dominikanische Republik"},{"port":{"code":"A
+itinerarios: nuevos 16 | fallos 0 | total en caché 15924 | puertos con texto 0
