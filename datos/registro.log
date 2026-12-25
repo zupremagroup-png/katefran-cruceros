@@ -1,7 +1,3 @@
-2026-11-29T20:28:17.389Z sesión: ACTIVA https://www.traveladvantage.com/home
-pestaña true | itinerarios: 15200
-maestros: nombres guardados
-catálogo: 15185 de 15200 itinerarios | 34521 salidas
 2026-11-30T05:40:47.279Z sesión: ACTIVA https://www.traveladvantage.com/home
 pestaña true | itinerarios: 15171
 maestros: nombres guardados
@@ -394,3 +390,11 @@ catálogo: 16675 de 16919 itinerarios | 37706 salidas
 itinerarios: en caché 15924 | nuevos por pedir 208
 muestra itinerario 773909 {"isSucceed":true,"data":{"id":773909,"nodes":[{"port":{"code":"LEH","type":"CruisePort","internalCode":"LEH"},"departureTime":"21:00:00","description":"Le Havre (Paris) France"},{"port":{"code":"SOU","type":"CruisePort","internalCode":"SOU"},"departureTime":"20:00:00","arrivalTime":"08:00:00","dayOffSet":1,"description":"Southampton United Kingdom"},{"port":{"code":"ATC","internalCode":"SEAD"},"d
 itinerarios: nuevos 208 | fallos 0 | total en caché 16132 | puertos con texto 0
+2026-12-25T20:47:06.588Z sesión: ACTIVA https://www.traveladvantage.com/home
+membresía: OK
+pestaña true | itinerarios: 16896
+maestros: nombres guardados
+catálogo: 16643 de 16896 itinerarios | 37654 salidas
+itinerarios: en caché 16132 | nuevos por pedir 13
+muestra itinerario 744387 {"isSucceed":true,"data":{"id":744387,"nodes":[{"port":{"code":"MRS","type":"CruisePort","internalCode":"MRS"},"departureTime":"19:00:00","description":"Marsiglia (Provenza) Francia"},{"port":{"code":"BCN","type":"CruisePort","internalCode":"BCN"},"departureTime":"19:00:00","arrivalTime":"08:00:00","dayOffSet":1,"description":"Barcellona Spagna"},{"port":{"code":"ATC","type":"CruisePort","internal
+itinerarios: nuevos 13 | fallos 0 | total en caché 16145 | puertos con texto 0
