@@ -386,3 +386,11 @@ catálogo: 16611 de 16903 itinerarios | 37496 salidas
 itinerarios: en caché 15908 | nuevos por pedir 16
 muestra itinerario 752322 {"isSucceed":true,"data":{"id":752322,"nodes":[{"port":{"code":"LRM","type":"CruisePort","internalCode":"LRM"},"departureTime":"23:30:00","description":"La Romana Dominikanische Republik"},{"port":{"code":"IC1","type":"CruisePort","internalCode":"CATN"},"departureTime":"17:00:00","arrivalTime":"07:00:00","dayOffSet":1,"description":"Catalina Sugar Beach Dominikanische Republik"},{"port":{"code":"A
 itinerarios: nuevos 16 | fallos 0 | total en caché 15924 | puertos con texto 0
+2026-12-25T09:14:39.184Z sesión: ACTIVA https://www.traveladvantage.com/home
+membresía: OK
+pestaña true | itinerarios: 16919
+maestros: nombres guardados
+catálogo: 16675 de 16919 itinerarios | 37706 salidas
+itinerarios: en caché 15924 | nuevos por pedir 208
+muestra itinerario 773909 {"isSucceed":true,"data":{"id":773909,"nodes":[{"port":{"code":"LEH","type":"CruisePort","internalCode":"LEH"},"departureTime":"21:00:00","description":"Le Havre (Paris) France"},{"port":{"code":"SOU","type":"CruisePort","internalCode":"SOU"},"departureTime":"20:00:00","arrivalTime":"08:00:00","dayOffSet":1,"description":"Southampton United Kingdom"},{"port":{"code":"ATC","internalCode":"SEAD"},"d
+itinerarios: nuevos 208 | fallos 0 | total en caché 16132 | puertos con texto 0
