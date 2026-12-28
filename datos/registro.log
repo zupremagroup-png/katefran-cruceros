@@ -1,12 +1,4 @@
 pestaña true | itinerarios: null
-2026-12-01T00:14:45.684Z sesión: ACTIVA https://www.traveladvantage.com/home
-pestaña true | itinerarios: null
-2026-12-01T03:23:36.610Z sesión: ACTIVA https://www.traveladvantage.com/home
-pestaña true | itinerarios: null
-2026-12-01T09:09:57.582Z sesión: ACTIVA https://www.traveladvantage.com/home
-pestaña true | itinerarios: null
-2026-12-01T14:56:16.092Z sesión: ACTIVA https://www.traveladvantage.com/home
-pestaña true | itinerarios: null
 2026-12-01T20:44:55.880Z sesión: ACTIVA https://www.traveladvantage.com/home
 pestaña true | itinerarios: null
 2026-12-02T02:29:06.819Z sesión: ACTIVA https://www.traveladvantage.com/home
@@ -398,3 +390,11 @@ maestros: nombres guardados
 catálogo: 16521 de 16801 itinerarios | 37491 salidas
 itinerarios: en caché 16187 | nuevos por pedir 0
 itinerarios: nuevos 0 | fallos 0 | total en caché 16187 | puertos con texto 0
+2026-12-28T18:02:05.472Z sesión: ACTIVA https://www.traveladvantage.com/home
+membresía: OK
+pestaña true | itinerarios: 16806
+maestros: nombres guardados
+catálogo: 16534 de 16806 itinerarios | 37470 salidas
+itinerarios: en caché 16187 | nuevos por pedir 12
+muestra itinerario 761034 {"isSucceed":true,"data":{"id":761034,"nodes":[{"port":{"code":"RIO","type":"CruisePort","internalCode":"RIO"},"departureTime":"18:00:00","description":"Rio de Janeiro Brazil"},{"port":{"code":"COP","type":"CruisePort","internalCode":"COPA"},"departureTime":"23:59:00","arrivalTime":"21:00:00","description":"Copacabana (Rio de Jainero) Brazil"},{"port":{"code":"COP","type":"CruisePort","internalCod
+itinerarios: nuevos 12 | fallos 0 | total en caché 16199 | puertos con texto 0
