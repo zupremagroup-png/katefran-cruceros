@@ -1,12 +1,4 @@
 pestaña true | itinerarios: null
-2026-12-02T19:47:37.403Z sesión: ACTIVA https://www.traveladvantage.com/home
-pestaña true | itinerarios: null
-2026-12-02T22:16:21.775Z sesión: ACTIVA https://www.traveladvantage.com/home
-membresía: OK
-pestaña true | itinerarios: null
-2026-12-03T04:03:28.115Z sesión: ACTIVA https://www.traveladvantage.com/home
-membresía: OK
-pestaña true | itinerarios: null
 2026-12-03T09:49:25.701Z sesión: ACTIVA https://www.traveladvantage.com/home
 membresía: OK
 pestaña true | itinerarios: null
@@ -398,3 +390,11 @@ catálogo: 16916 de 17104 itinerarios | 38416 salidas
 itinerarios: en caché 16199 | nuevos por pedir 237
 muestra itinerario 774841 {"isSucceed":true,"data":{"id":774841,"nodes":[{"port":{"code":"SIN","type":"CruisePort","internalCode":"SIN"},"departureTime":"17:00:00","boardTime":"16:00:00","description":"Singapore"},{"port":{"code":"XXASE","internalCode":"SEAD"},"dayOffSet":1,"description":"At Sea","type":"Sea"},{"port":{"code":"LAN","type":"CruisePort","internalCode":"LGK"},"departureTime":"18:15:00","arrivalTime":"09:00:00
 itinerarios: nuevos 237 | fallos 0 | total en caché 16436 | puertos con texto 0
+2026-12-29T17:07:05.567Z sesión: ACTIVA https://www.traveladvantage.com/home
+membresía: OK
+pestaña true | itinerarios: 17087
+maestros: nombres guardados
+catálogo: 16909 de 17087 itinerarios | 38410 salidas
+itinerarios: en caché 16436 | nuevos por pedir 22
+muestra itinerario 622565 {"isSucceed":true,"data":{"id":622565,"nodes":[{"port":{"code":"GLS","type":"CruisePort","internalCode":"GLS"},"departureTime":"17:30:00","boardTime":"16:30:00","description":"Galveston"},{"port":{"code":"XXASE","internalCode":"SEAD"},"dayOffSet":1,"description":"At Sea","type":"Sea"},{"port":{"code":"PGO","type":"CruisePort","internalCode":"PROG"},"departureTime":"17:15:00","arrivalTime":"08:00:0
+itinerarios: nuevos 22 | fallos 0 | total en caché 16458 | puertos con texto 0
