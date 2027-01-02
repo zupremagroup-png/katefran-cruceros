@@ -1,11 +1,3 @@
-pestaña true | itinerarios: null
-2026-12-07T04:06:29.170Z sesión: ACTIVA https://www.traveladvantage.com/home
-membresía: OK
-pestaña true | itinerarios: null
-2026-12-07T10:10:25.175Z sesión: ACTIVA https://www.traveladvantage.com/home
-membresía: OK
-pestaña true | itinerarios: null
-2026-12-07T15:56:48.279Z sesión: ACTIVA https://www.traveladvantage.com/home
 membresía: OK
 pestaña true | itinerarios: null
 2026-12-07T21:42:59.860Z sesión: ACTIVA https://www.traveladvantage.com/home
@@ -398,3 +390,11 @@ catálogo: 17137 de 17252 itinerarios | 38707 salidas
 itinerarios: en caché 16902 | nuevos por pedir 7
 muestra itinerario 776234 {"isSucceed":true,"data":{"id":776234,"nodes":[{"port":{"code":"TPA","type":"CruisePort","internalCode":"TPA"},"departureTime":"16:00:00","description":"Tampa, Fl"},{"port":{"code":"AT SEA","internalCode":"SEAD"},"dayOffSet":1,"description":"At Sea","type":"Sea"},{"port":{"code":"NPI","type":"CruisePort","internalCode":"GSCB"},"departureTime":"20:00:00","arrivalTime":"07:00:00","dayOffSet":2,"desc
 itinerarios: nuevos 7 | fallos 0 | total en caché 16909 | puertos con texto 0
+2027-01-02T01:54:37.414Z sesión: ACTIVA https://www.traveladvantage.com/home
+membresía: OK
+pestaña true | itinerarios: 17232
+maestros: nombres guardados
+catálogo: 17098 de 17232 itinerarios | 38626 salidas
+itinerarios: en caché 16909 | nuevos por pedir 3
+muestra itinerario 744570 {"isSucceed":true,"data":{"id":744570,"nodes":[{"port":{"code":"MIA","type":"CruisePort","internalCode":"MIA"},"departureTime":"16:00:00","description":"Miami Stati Uniti"},{"port":{"code":"NAS","type":"CruisePort","internalCode":"NAS"},"departureTime":"17:00:00","arrivalTime":"08:00:00","dayOffSet":1,"description":"Nassau Bahamas"},{"port":{"code":"1SC","type":"CruisePort","internalCode":"OCAY"},
+itinerarios: nuevos 3 | fallos 0 | total en caché 16912 | puertos con texto 0
